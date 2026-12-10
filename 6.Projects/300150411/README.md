@@ -18,6 +18,16 @@ Ce projet met en pratique la mise en place d’un serveur Web Nginx, sa configur
 - Mise en page adaptée aux téléphones et ordinateurs.
 - En-têtes de sécurité et refus d’accès aux fichiers de configuration dans Nginx.
 
+## Captures d’écran
+
+### Liste des commandes et filtres
+
+![Liste des commandes Linux et filtres du site Linux Pratique](images/01-commandes-linux.png)
+
+### Page d’accueil
+
+![Page d’accueil du site Linux Pratique](images/02-accueil-linux-pratique.png)
+
 ## Fichiers
 
 - `site/` : page Web, styles et interactions.
