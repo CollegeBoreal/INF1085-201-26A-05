@@ -40,6 +40,22 @@ Cette capture montre les ressources attribuées dans l’onglet **Hardware**. La
 
 La capture côté Ubuntu complète celle de Proxmox. Proxmox montre les ressources configurées, tandis que la console confirme ce que le système invité détecte et utilise. `scsi0` désigne le disque dans Proxmox et `sda` désigne le même disque dans Ubuntu.
 
+## Vérification du système et du réseau
+
+Les commandes `hostnamectl`, `ip -br address` et `ip route` permettent de vérifier la configuration du système et du réseau.
+
+- Système d'exploitation : Ubuntu 24.04.5 LTS.
+- Nom d'hôte : malika108.
+- Virtualisation : KVM.
+- Interface réseau : ens18, active.
+- Adresse IPv4 : 10.7.236.41/23.
+- Passerelle par défaut : 10.7.237.1.
+- Configuration réseau : DHCP.
+
+![Vérification du système et du réseau](images/verification-systeme-reseau.png)
+
+Les résultats confirment que la machine virtuelle reconnaît son environnement de virtualisation et dispose d'une configuration réseau active.
+
 ## Résultat
 
 La VM 108 démarre sous Ubuntu Server depuis le disque NVMe. La connexion locale, les deux vCPU, la mémoire, les partitions et le réseau DHCP ont été vérifiés.
