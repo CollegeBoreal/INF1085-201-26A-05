@@ -27,6 +27,7 @@ Mettre en place un compte d'administration nominatif sur l'hôte Proxmox VE (`se
 ### 3. Sécurisation de l'accès SSH et vérification `sudo`
 * Création du répertoire `/home/B300157301/.ssh` avec les permissions `700` (`drwx------`) et du fichier `authorized_keys` en mode `600` (`-rw-------`), appartenant exclusivement à `B300157301:B300157301`.
 * Validation de l'élévation de privilèges depuis le compte `B300157301` (`whoami` → `B300157301`, `sudo whoami` → `root`).
+<img width="1321" height="587" alt="Capture d’écran 2026-12-10 162706" src="https://github.com/user-attachments/assets/9ba08ffb-1526-4dbd-9ddb-77a8749403f6" />
 
 ---
 
