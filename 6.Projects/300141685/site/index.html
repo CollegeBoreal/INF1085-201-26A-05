@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AfriGuide — Serveur web de Souleymane Barry</title>
+<style>
+  :root { --vert:#1E8449; --orange:#E67E22; --sable:#FDF6EC; --fonce:#2C3E50; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:"Segoe UI",Arial,sans-serif; background:var(--sable); color:var(--fonce); }
+  header { background:linear-gradient(90deg,var(--orange),#C0392B); color:#fff; padding:28px 20px; text-align:center; }
+  header h1 { margin:0; font-size:2.2em; }
+  header p { margin:6px 0 0; opacity:.95; }
+  .infos { display:flex; flex-wrap:wrap; gap:10px; justify-content:center; padding:16px; }
+  .info { background:#fff; border-radius:12px; padding:10px 16px; box-shadow:0 2px 6px rgba(0,0,0,.1); font-size:.95em; }
+  .info b { color:var(--vert); }
+  .outils { text-align:center; padding:0 16px 10px; }
+  input, select { padding:10px 14px; border-radius:22px; border:2px solid var(--vert); font-size:1em; margin:4px; }
+  #compteur { text-align:center; color:#777; margin:6px; }
+  .grille { display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:14px; padding:16px; max-width:1200px; margin:auto; }
+  .carte { background:#fff; border-radius:14px; padding:14px; box-shadow:0 2px 6px rgba(0,0,0,.1); }
+  .carte img { width:100%; height:120px; object-fit:contain; background:#f4f4f4; border-radius:8px; }
+  .carte h3 { margin:10px 0 4px; }
+  .carte p { margin:3px 0; font-size:.9em; color:#555; }
+  .region { display:inline-block; background:#EAF6EE; color:var(--vert); border-radius:10px; padding:2px 8px; font-size:.8em; }
+  footer { text-align:center; padding:20px; color:#777; font-size:.9em; }
+  code { background:#eee; padding:2px 6px; border-radius:4px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>🌍 AfriGuide</h1>
+  <p>Les 54 pays d'Afrique — servi par <b>Nginx</b> sur ma VM Ubuntu (Proxmox)</p>
+</header>
+
+<div class="infos">
+  <div class="info">👤 <b>Souleymane Barry</b> — 300141685</div>
+  <div class="info">🖥️ VM 126 <b>B300141685</b> — server197</div>
+  <div class="info">🐧 <b>Ubuntu Server 24.04.5</b></div>
+  <div class="info">🌐 <b>Nginx</b> — port 80</div>
+  <div class="info">📡 API : <code>/api/pays-afrique.json</code></div>
+</div>
+
+<div class="outils">
+  <input id="recherche" placeholder="🔎 Rechercher un pays ou une capitale…">
+  <select id="region"><option value="">Toutes les régions</option></select>
+</div>
+<div id="compteur">Chargement de l'API…</div>
+<div class="grille" id="grille"></div>
+
+<footer>INF1085 — 6.Projects — Collège Boréal · Données : <code>api/pays-afrique.json</code> (servi par Nginx) · Drapeaux : flagcdn.com</footer>
+
+<script>
+let tous = [];
+const fmt = n => n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+fetch('api/pays-afrique.json')
+  .then(r => r.json())
+  .then(data => {
+    tous = data.sort((a,b) => a.nom.localeCompare(b.nom,'fr'));
+    [...new Set(tous.map(p => p.sousRegion))].sort().forEach(r => {
+      const o = document.createElement('option'); o.value = r; o.textContent = r;
+      document.getElementById('region').appendChild(o);
+    });
+    afficher();
+  })
+  .catch(() => document.getElementById('compteur').textContent = "❌ Impossible de charger l'API");
+function afficher() {
+  const t = document.getElementById('recherche').value.trim().toLowerCase();
+  const r = document.getElementById('region').value;
+  const liste = tous.filter(p => (!r || p.sousRegion === r) &&
+    (!t || p.nom.toLowerCase().includes(t) || p.capitale.toLowerCase().includes(t)));
+  document.getElementById('compteur').textContent = liste.length + ' pays affiché(s) sur ' + tous.length;
+  document.getElementById('grille').innerHTML = liste.map(p => `
+    <div class="carte">
+      <img src="https://flagcdn.com/w320/${p.code2}.png" alt="Drapeau ${p.nom}">
+      <h3>${p.nom}</h3>
+      <span class="region">${p.sousRegion}</span>
+      <p>🏛️ Capitale : <b>${p.capitale}</b></p>
+      <p>👥 Population : ${fmt(p.population)}</p>
+      <p>🗣️ ${p.langues.join(', ')}</p>
+      <p>💰 ${p.monnaies.join(', ')}</p>
+    </div>`).join('');
+}
+document.getElementById('recherche').addEventListener('input', afficher);
+document.getElementById('region').addEventListener('change', afficher);
+</script>
+</body>
+</html>

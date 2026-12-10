@@ -11,7 +11,7 @@
 | 📚 **Cours** | INF1085 — Collège Boréal |
 | 🗄️ **Serveur** | server197 (`10.7.236.197`) |
 | 💻 **VM** | **126 — B300141685** |
-| 🌐 **IP de la VM** | **10.7.237.147** (voir la section [Adresse IP](#-adresse-ip)) |
+| 🌐 **IP de la VM** | **10.7.237.148** (DHCP, voir la section [Adresse IP](#-adresse-ip)) |
 
 ---
 
@@ -114,6 +114,25 @@ ssh-keygen -l -f ~/.ssh/authorized_keys
 
 ---
 
+## 👤 Utilisateur `ubuntu` pour le professeur
+
+Le tableau de participation indique `ubuntu@...` comme accès. J'ai donc créé l'utilisateur **`ubuntu`** **sans mot de passe** (accès **uniquement par la clé** du professeur), membre du groupe `sudo` :
+
+```bash
+sudo adduser --disabled-password --gecos "" ubuntu
+sudo usermod -aG sudo ubuntu
+sudo mkdir -p /home/ubuntu/.ssh
+sudo cp ~/.ssh/authorized_keys /home/ubuntu/.ssh/
+sudo chown -R ubuntu:ubuntu /home/ubuntu/.ssh
+sudo chmod 700 /home/ubuntu/.ssh && sudo chmod 600 /home/ubuntu/.ssh/authorized_keys
+```
+
+➡️ Accès du professeur : **`ssh ubuntu@10.7.237.148`**
+
+<img src="images/13-utilisateur-ubuntu.png" width="700">
+
+---
+
 ## 🌐 Adresse IP
 
 Le tableau de participation attribue **10.7.236.161** à ma VM. J'ai essayé de la configurer en **IP fixe** avec netplan :
@@ -136,11 +155,35 @@ network:
 - `sudo netplan generate` → **CONFIG OK**.
 - J'ai appliqué avec **`sudo netplan try`**, qui **annule tout seul** après 120 s si on ne confirme pas.
 
-**Résultat :** sur 10.7.236.161, SSH répondait **« Connection refused »**. Je n'ai donc **pas confirmé**, et la VM est revenue en DHCP. Ensuite, avec ma VM revenue sur `10.7.237.147`, **`10.7.236.161` répondait encore au ping**. **Un autre appareil utilise donc déjà cette adresse** sur le réseau.
+**Résultat :** depuis mon PC, SSH vers 10.7.236.161 répondait **« Connection refused »**, alors que SSH marchait sur ma VM. Je n'ai donc **pas confirmé** la configuration. J'ai ensuite vérifié qui répond à cette adresse.
 
 <img src="images/11-conflit-ip.png" width="700">
 
-➡️ Pour **éviter un conflit d'adresse IP**, j'ai gardé l'adresse attribuée par le DHCP : **`10.7.237.147`**. Ma VM est joignable en SSH à cette adresse.
+**Preuve par l'adresse MAC.** Pour être certain, j'ai demandé à mon PC quelle carte réseau répond vraiment à `10.7.236.161` :
+
+```powershell
+arp -a 10.7.236.161
+#   10.7.236.161     68-1a-47-14-8e-67     dynamique
+```
+
+| | Adresse MAC |
+|---|---|
+| Appareil qui répond sur 10.7.236.161 | **`68-1a-47-14-8e-67`** |
+| Carte réseau de ma VM 126 (Proxmox → Hardware → net0) | **`bc-24-11-82-5f-4c`** |
+
+Les deux adresses MAC sont **différentes** : mon PC parlait à **un autre appareil** qui utilise déjà 10.7.236.161. C'est un **conflit d'adresse IP** : deux machines avec la même adresse sur le même réseau.
+
+<img src="images/12-arp-mac.png" width="700">
+
+J'ai aussi cherché cette adresse MAC dans la configuration de toutes les VM de server197 (`grep -ril "68:1a:47:14:8e:67" /etc/pve/`) : **aucun résultat**. L'appareil qui utilise 10.7.236.161 n'est donc **pas une VM de server197** (c'est un autre serveur ou un appareil du réseau). Je l'ai signalé au professeur.
+
+<img src="images/14-mac-pas-sur-server197.png" width="700">
+
+➡️ Pour **éviter un conflit d'adresse IP**, j'ai remis ma VM en **DHCP** : `sudo cp ~/50-cloud-init.yaml.bak /etc/netplan/50-cloud-init.yaml && sudo netplan apply`.
+
+> ⚠️ **Ce que j'ai appris :** `netplan try` avait bien annulé le fichier, mais l'adresse .161 était **restée active** sur l'interface jusqu'au `netplan apply`. Il faut toujours vérifier l'adresse réelle avec `ip a`.
+
+Ma VM a maintenant l'adresse DHCP **`10.7.237.148`** et elle est joignable en SSH : `ssh souleymane@10.7.237.148`.
 
 ---
 
@@ -152,4 +195,5 @@ network:
 - [x] Connexion SSH depuis mon PC
 - [x] Clé publique du professeur dans `~/.ssh/authorized_keys` (permissions 700 / 600)
 - [x] Problème de processeur (AES) diagnostiqué et corrigé
-- [x] IP attribuée testée ; conflit détecté et documenté
+- [x] IP attribuée testée ; conflit détecté et prouvé (ping + adresse MAC avec `arp -a`)
+- [x] Utilisateur `ubuntu` créé avec la clé du professeur (accès par clé seulement)

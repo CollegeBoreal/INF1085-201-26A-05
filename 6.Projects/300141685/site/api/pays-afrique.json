@@ -1,0 +1,965 @@
+[
+  {
+    "code": "DZA",
+    "code2": "dz",
+    "nom": "Algérie",
+    "nomOfficiel": "République algérienne démocratique et populaire",
+    "capitale": "Alger",
+    "latitude": 36.75,
+    "longitude": 3.06,
+    "population": 46800000,
+    "sousRegion": "Afrique du Nord",
+    "langues": [
+      "Arabe",
+      "Tamazight"
+    ],
+    "monnaies": [
+      "Dinar algérien (DA)"
+    ]
+  },
+  {
+    "code": "EGY",
+    "code2": "eg",
+    "nom": "Égypte",
+    "nomOfficiel": "République arabe d'Égypte",
+    "capitale": "Le Caire",
+    "latitude": 30.04,
+    "longitude": 31.24,
+    "population": 116500000,
+    "sousRegion": "Afrique du Nord",
+    "langues": [
+      "Arabe"
+    ],
+    "monnaies": [
+      "Livre égyptienne (E£)"
+    ]
+  },
+  {
+    "code": "LBY",
+    "code2": "ly",
+    "nom": "Libye",
+    "nomOfficiel": "État de Libye",
+    "capitale": "Tripoli",
+    "latitude": 32.89,
+    "longitude": 13.19,
+    "population": 7400000,
+    "sousRegion": "Afrique du Nord",
+    "langues": [
+      "Arabe"
+    ],
+    "monnaies": [
+      "Dinar libyen (LD)"
+    ]
+  },
+  {
+    "code": "MAR",
+    "code2": "ma",
+    "nom": "Maroc",
+    "nomOfficiel": "Royaume du Maroc",
+    "capitale": "Rabat",
+    "latitude": 34.02,
+    "longitude": -6.84,
+    "population": 38100000,
+    "sousRegion": "Afrique du Nord",
+    "langues": [
+      "Arabe",
+      "Tamazight"
+    ],
+    "monnaies": [
+      "Dirham marocain (DH)"
+    ]
+  },
+  {
+    "code": "SDN",
+    "code2": "sd",
+    "nom": "Soudan",
+    "nomOfficiel": "République du Soudan",
+    "capitale": "Khartoum",
+    "latitude": 15.5,
+    "longitude": 32.56,
+    "population": 50400000,
+    "sousRegion": "Afrique du Nord",
+    "langues": [
+      "Arabe",
+      "Anglais"
+    ],
+    "monnaies": [
+      "Livre soudanaise"
+    ]
+  },
+  {
+    "code": "TUN",
+    "code2": "tn",
+    "nom": "Tunisie",
+    "nomOfficiel": "République tunisienne",
+    "capitale": "Tunis",
+    "latitude": 36.81,
+    "longitude": 10.18,
+    "population": 12300000,
+    "sousRegion": "Afrique du Nord",
+    "langues": [
+      "Arabe"
+    ],
+    "monnaies": [
+      "Dinar tunisien (DT)"
+    ]
+  },
+  {
+    "code": "BEN",
+    "code2": "bj",
+    "nom": "Bénin",
+    "nomOfficiel": "République du Bénin",
+    "capitale": "Porto-Novo",
+    "latitude": 6.5,
+    "longitude": 2.6,
+    "population": 14500000,
+    "sousRegion": "Afrique de l'Ouest",
+    "langues": [
+      "Français"
+    ],
+    "monnaies": [
+      "Franc CFA (BCEAO)"
+    ]
+  },
+  {
+    "code": "BFA",
+    "code2": "bf",
+    "nom": "Burkina Faso",
+    "nomOfficiel": "Burkina Faso",
+    "capitale": "Ouagadougou",
+    "latitude": 12.37,
+    "longitude": -1.52,
+    "population": 23500000,
+    "sousRegion": "Afrique de l'Ouest",
+    "langues": [
+      "Mooré",
+      "Dioula",
+      "Fulfulde",
+      "Français"
+    ],
+    "monnaies": [
+      "Franc CFA (BCEAO)"
+    ]
+  },
+  {
+    "code": "CPV",
+    "code2": "cv",
+    "nom": "Cap-Vert",
+    "nomOfficiel": "République de Cabo Verde",
+    "capitale": "Praia",
+    "latitude": 14.93,
+    "longitude": -23.51,
+    "population": 520000,
+    "sousRegion": "Afrique de l'Ouest",
+    "langues": [
+      "Portugais"
+    ],
+    "monnaies": [
+      "Escudo cap-verdien"
+    ]
+  },
+  {
+    "code": "CIV",
+    "code2": "ci",
+    "nom": "Côte d'Ivoire",
+    "nomOfficiel": "République de Côte d'Ivoire",
+    "capitale": "Yamoussoukro",
+    "latitude": 6.82,
+    "longitude": -5.28,
+    "population": 31900000,
+    "sousRegion": "Afrique de l'Ouest",
+    "langues": [
+      "Français"
+    ],
+    "monnaies": [
+      "Franc CFA (BCEAO)"
+    ]
+  },
+  {
+    "code": "GMB",
+    "code2": "gm",
+    "nom": "Gambie",
+    "nomOfficiel": "République de Gambie",
+    "capitale": "Banjul",
+    "latitude": 13.45,
+    "longitude": -16.58,
+    "population": 2800000,
+    "sousRegion": "Afrique de l'Ouest",
+    "langues": [
+      "Anglais"
+    ],
+    "monnaies": [
+      "Dalasi"
+    ]
+  },
+  {
+    "code": "GHA",
+    "code2": "gh",
+    "nom": "Ghana",
+    "nomOfficiel": "République du Ghana",
+    "capitale": "Accra",
+    "latitude": 5.6,
+    "longitude": -0.19,
+    "population": 34400000,
+    "sousRegion": "Afrique de l'Ouest",
+    "langues": [
+      "Anglais"
+    ],
+    "monnaies": [
+      "Cedi (₵)"
+    ]
+  },
+  {
+    "code": "GIN",
+    "code2": "gn",
+    "nom": "Guinée",
+    "nomOfficiel": "République de Guinée",
+    "capitale": "Conakry",
+    "latitude": 9.51,
+    "longitude": -13.71,
+    "population": 14800000,
+    "sousRegion": "Afrique de l'Ouest",
+    "langues": [
+      "Français"
+    ],
+    "monnaies": [
+      "Franc guinéen (FG)"
+    ]
+  },
+  {
+    "code": "GNB",
+    "code2": "gw",
+    "nom": "Guinée-Bissau",
+    "nomOfficiel": "République de Guinée-Bissau",
+    "capitale": "Bissau",
+    "latitude": 11.86,
+    "longitude": -15.6,
+    "population": 2200000,
+    "sousRegion": "Afrique de l'Ouest",
+    "langues": [
+      "Portugais"
+    ],
+    "monnaies": [
+      "Franc CFA (BCEAO)"
+    ]
+  },
+  {
+    "code": "LBR",
+    "code2": "lr",
+    "nom": "Liberia",
+    "nomOfficiel": "République du Liberia",
+    "capitale": "Monrovia",
+    "latitude": 6.3,
+    "longitude": -10.8,
+    "population": 5600000,
+    "sousRegion": "Afrique de l'Ouest",
+    "langues": [
+      "Anglais"
+    ],
+    "monnaies": [
+      "Dollar libérien"
+    ]
+  },
+  {
+    "code": "MLI",
+    "code2": "ml",
+    "nom": "Mali",
+    "nomOfficiel": "République du Mali",
+    "capitale": "Bamako",
+    "latitude": 12.64,
+    "longitude": -8.0,
+    "population": 24500000,
+    "sousRegion": "Afrique de l'Ouest",
+    "langues": [
+      "Bambara",
+      "Peul",
+      "Soninké",
+      "Français"
+    ],
+    "monnaies": [
+      "Franc CFA (BCEAO)"
+    ]
+  },
+  {
+    "code": "MRT",
+    "code2": "mr",
+    "nom": "Mauritanie",
+    "nomOfficiel": "République islamique de Mauritanie",
+    "capitale": "Nouakchott",
+    "latitude": 18.08,
+    "longitude": -15.98,
+    "population": 5200000,
+    "sousRegion": "Afrique de l'Ouest",
+    "langues": [
+      "Arabe"
+    ],
+    "monnaies": [
+      "Ouguiya (UM)"
+    ]
+  },
+  {
+    "code": "NER",
+    "code2": "ne",
+    "nom": "Niger",
+    "nomOfficiel": "République du Niger",
+    "capitale": "Niamey",
+    "latitude": 13.51,
+    "longitude": 2.11,
+    "population": 27000000,
+    "sousRegion": "Afrique de l'Ouest",
+    "langues": [
+      "Haoussa",
+      "Zarma",
+      "Français"
+    ],
+    "monnaies": [
+      "Franc CFA (BCEAO)"
+    ]
+  },
+  {
+    "code": "NGA",
+    "code2": "ng",
+    "nom": "Nigeria",
+    "nomOfficiel": "République fédérale du Nigeria",
+    "capitale": "Abuja",
+    "latitude": 9.08,
+    "longitude": 7.4,
+    "population": 232700000,
+    "sousRegion": "Afrique de l'Ouest",
+    "langues": [
+      "Anglais"
+    ],
+    "monnaies": [
+      "Naira (₦)"
+    ]
+  },
+  {
+    "code": "SEN",
+    "code2": "sn",
+    "nom": "Sénégal",
+    "nomOfficiel": "République du Sénégal",
+    "capitale": "Dakar",
+    "latitude": 14.69,
+    "longitude": -17.44,
+    "population": 18500000,
+    "sousRegion": "Afrique de l'Ouest",
+    "langues": [
+      "Français"
+    ],
+    "monnaies": [
+      "Franc CFA (BCEAO)"
+    ]
+  },
+  {
+    "code": "SLE",
+    "code2": "sl",
+    "nom": "Sierra Leone",
+    "nomOfficiel": "République de Sierra Leone",
+    "capitale": "Freetown",
+    "latitude": 8.48,
+    "longitude": -13.23,
+    "population": 8600000,
+    "sousRegion": "Afrique de l'Ouest",
+    "langues": [
+      "Anglais"
+    ],
+    "monnaies": [
+      "Leone"
+    ]
+  },
+  {
+    "code": "TGO",
+    "code2": "tg",
+    "nom": "Togo",
+    "nomOfficiel": "République togolaise",
+    "capitale": "Lomé",
+    "latitude": 6.13,
+    "longitude": 1.22,
+    "population": 9500000,
+    "sousRegion": "Afrique de l'Ouest",
+    "langues": [
+      "Français"
+    ],
+    "monnaies": [
+      "Franc CFA (BCEAO)"
+    ]
+  },
+  {
+    "code": "AGO",
+    "code2": "ao",
+    "nom": "Angola",
+    "nomOfficiel": "République d'Angola",
+    "capitale": "Luanda",
+    "latitude": -8.84,
+    "longitude": 13.23,
+    "population": 37900000,
+    "sousRegion": "Afrique centrale",
+    "langues": [
+      "Portugais"
+    ],
+    "monnaies": [
+      "Kwanza"
+    ]
+  },
+  {
+    "code": "CMR",
+    "code2": "cm",
+    "nom": "Cameroun",
+    "nomOfficiel": "République du Cameroun",
+    "capitale": "Yaoundé",
+    "latitude": 3.87,
+    "longitude": 11.52,
+    "population": 29100000,
+    "sousRegion": "Afrique centrale",
+    "langues": [
+      "Français",
+      "Anglais"
+    ],
+    "monnaies": [
+      "Franc CFA (BEAC)"
+    ]
+  },
+  {
+    "code": "CAF",
+    "code2": "cf",
+    "nom": "Centrafrique",
+    "nomOfficiel": "République centrafricaine",
+    "capitale": "Bangui",
+    "latitude": 4.36,
+    "longitude": 18.56,
+    "population": 5300000,
+    "sousRegion": "Afrique centrale",
+    "langues": [
+      "Français",
+      "Sango"
+    ],
+    "monnaies": [
+      "Franc CFA (BEAC)"
+    ]
+  },
+  {
+    "code": "TCD",
+    "code2": "td",
+    "nom": "Tchad",
+    "nomOfficiel": "République du Tchad",
+    "capitale": "N'Djaména",
+    "latitude": 12.13,
+    "longitude": 15.06,
+    "population": 20300000,
+    "sousRegion": "Afrique centrale",
+    "langues": [
+      "Français",
+      "Arabe"
+    ],
+    "monnaies": [
+      "Franc CFA (BEAC)"
+    ]
+  },
+  {
+    "code": "COG",
+    "code2": "cg",
+    "nom": "Congo",
+    "nomOfficiel": "République du Congo",
+    "capitale": "Brazzaville",
+    "latitude": -4.27,
+    "longitude": 15.28,
+    "population": 6300000,
+    "sousRegion": "Afrique centrale",
+    "langues": [
+      "Français"
+    ],
+    "monnaies": [
+      "Franc CFA (BEAC)"
+    ]
+  },
+  {
+    "code": "COD",
+    "code2": "cd",
+    "nom": "RD Congo",
+    "nomOfficiel": "République démocratique du Congo",
+    "capitale": "Kinshasa",
+    "latitude": -4.32,
+    "longitude": 15.31,
+    "population": 109300000,
+    "sousRegion": "Afrique centrale",
+    "langues": [
+      "Français"
+    ],
+    "monnaies": [
+      "Franc congolais"
+    ]
+  },
+  {
+    "code": "GNQ",
+    "code2": "gq",
+    "nom": "Guinée équatoriale",
+    "nomOfficiel": "République de Guinée équatoriale",
+    "capitale": "Malabo",
+    "latitude": 3.75,
+    "longitude": 8.78,
+    "population": 1900000,
+    "sousRegion": "Afrique centrale",
+    "langues": [
+      "Espagnol",
+      "Français",
+      "Portugais"
+    ],
+    "monnaies": [
+      "Franc CFA (BEAC)"
+    ]
+  },
+  {
+    "code": "GAB",
+    "code2": "ga",
+    "nom": "Gabon",
+    "nomOfficiel": "République gabonaise",
+    "capitale": "Libreville",
+    "latitude": 0.39,
+    "longitude": 9.45,
+    "population": 2500000,
+    "sousRegion": "Afrique centrale",
+    "langues": [
+      "Français"
+    ],
+    "monnaies": [
+      "Franc CFA (BEAC)"
+    ]
+  },
+  {
+    "code": "STP",
+    "code2": "st",
+    "nom": "Sao Tomé-et-Principe",
+    "nomOfficiel": "République démocratique de Sao Tomé-et-Principe",
+    "capitale": "São Tomé",
+    "latitude": 0.34,
+    "longitude": 6.73,
+    "population": 230000,
+    "sousRegion": "Afrique centrale",
+    "langues": [
+      "Portugais"
+    ],
+    "monnaies": [
+      "Dobra"
+    ]
+  },
+  {
+    "code": "BDI",
+    "code2": "bi",
+    "nom": "Burundi",
+    "nomOfficiel": "République du Burundi",
+    "capitale": "Gitega",
+    "latitude": -3.43,
+    "longitude": 29.93,
+    "population": 14000000,
+    "sousRegion": "Afrique de l'Est",
+    "langues": [
+      "Kirundi",
+      "Français",
+      "Anglais"
+    ],
+    "monnaies": [
+      "Franc burundais"
+    ]
+  },
+  {
+    "code": "COM",
+    "code2": "km",
+    "nom": "Comores",
+    "nomOfficiel": "Union des Comores",
+    "capitale": "Moroni",
+    "latitude": -11.7,
+    "longitude": 43.26,
+    "population": 870000,
+    "sousRegion": "Afrique de l'Est",
+    "langues": [
+      "Comorien",
+      "Arabe",
+      "Français"
+    ],
+    "monnaies": [
+      "Franc comorien"
+    ]
+  },
+  {
+    "code": "DJI",
+    "code2": "dj",
+    "nom": "Djibouti",
+    "nomOfficiel": "République de Djibouti",
+    "capitale": "Djibouti",
+    "latitude": 11.59,
+    "longitude": 43.15,
+    "population": 1200000,
+    "sousRegion": "Afrique de l'Est",
+    "langues": [
+      "Français",
+      "Arabe"
+    ],
+    "monnaies": [
+      "Franc Djibouti"
+    ]
+  },
+  {
+    "code": "ERI",
+    "code2": "er",
+    "nom": "Érythrée",
+    "nomOfficiel": "État d'Érythrée",
+    "capitale": "Asmara",
+    "latitude": 15.32,
+    "longitude": 38.93,
+    "population": 3500000,
+    "sousRegion": "Afrique de l'Est",
+    "langues": [
+      "Tigrinya",
+      "Arabe",
+      "Anglais"
+    ],
+    "monnaies": [
+      "Nakfa"
+    ]
+  },
+  {
+    "code": "ETH",
+    "code2": "et",
+    "nom": "Éthiopie",
+    "nomOfficiel": "République fédérale démocratique d'Éthiopie",
+    "capitale": "Addis-Abeba",
+    "latitude": 9.03,
+    "longitude": 38.74,
+    "population": 132100000,
+    "sousRegion": "Afrique de l'Est",
+    "langues": [
+      "Amharique"
+    ],
+    "monnaies": [
+      "Birr"
+    ]
+  },
+  {
+    "code": "KEN",
+    "code2": "ke",
+    "nom": "Kenya",
+    "nomOfficiel": "République du Kenya",
+    "capitale": "Nairobi",
+    "latitude": -1.29,
+    "longitude": 36.82,
+    "population": 56400000,
+    "sousRegion": "Afrique de l'Est",
+    "langues": [
+      "Swahili",
+      "Anglais"
+    ],
+    "monnaies": [
+      "Shilling kényan"
+    ]
+  },
+  {
+    "code": "MDG",
+    "code2": "mg",
+    "nom": "Madagascar",
+    "nomOfficiel": "République de Madagascar",
+    "capitale": "Antananarivo",
+    "latitude": -18.88,
+    "longitude": 47.51,
+    "population": 31900000,
+    "sousRegion": "Afrique de l'Est",
+    "langues": [
+      "Malgache",
+      "Français"
+    ],
+    "monnaies": [
+      "Ariary"
+    ]
+  },
+  {
+    "code": "MWI",
+    "code2": "mw",
+    "nom": "Malawi",
+    "nomOfficiel": "République du Malawi",
+    "capitale": "Lilongwe",
+    "latitude": -13.96,
+    "longitude": 33.79,
+    "population": 21700000,
+    "sousRegion": "Afrique de l'Est",
+    "langues": [
+      "Anglais",
+      "Chichewa"
+    ],
+    "monnaies": [
+      "Kwacha malawite"
+    ]
+  },
+  {
+    "code": "MUS",
+    "code2": "mu",
+    "nom": "Maurice",
+    "nomOfficiel": "République de Maurice",
+    "capitale": "Port-Louis",
+    "latitude": -20.16,
+    "longitude": 57.5,
+    "population": 1270000,
+    "sousRegion": "Afrique de l'Est",
+    "langues": [
+      "Anglais",
+      "Français",
+      "Créole mauricien"
+    ],
+    "monnaies": [
+      "Roupie mauricienne"
+    ]
+  },
+  {
+    "code": "MOZ",
+    "code2": "mz",
+    "nom": "Mozambique",
+    "nomOfficiel": "République du Mozambique",
+    "capitale": "Maputo",
+    "latitude": -25.97,
+    "longitude": 32.57,
+    "population": 34600000,
+    "sousRegion": "Afrique de l'Est",
+    "langues": [
+      "Portugais"
+    ],
+    "monnaies": [
+      "Metical"
+    ]
+  },
+  {
+    "code": "RWA",
+    "code2": "rw",
+    "nom": "Rwanda",
+    "nomOfficiel": "République du Rwanda",
+    "capitale": "Kigali",
+    "latitude": -1.94,
+    "longitude": 30.06,
+    "population": 14300000,
+    "sousRegion": "Afrique de l'Est",
+    "langues": [
+      "Kinyarwanda",
+      "Français",
+      "Anglais",
+      "Swahili"
+    ],
+    "monnaies": [
+      "Franc rwandais"
+    ]
+  },
+  {
+    "code": "SYC",
+    "code2": "sc",
+    "nom": "Seychelles",
+    "nomOfficiel": "République des Seychelles",
+    "capitale": "Victoria",
+    "latitude": -4.62,
+    "longitude": 55.45,
+    "population": 130000,
+    "sousRegion": "Afrique de l'Est",
+    "langues": [
+      "Créole seychellois",
+      "Anglais",
+      "Français"
+    ],
+    "monnaies": [
+      "Roupie seychelloise"
+    ]
+  },
+  {
+    "code": "SOM",
+    "code2": "so",
+    "nom": "Somalie",
+    "nomOfficiel": "République fédérale de Somalie",
+    "capitale": "Mogadiscio",
+    "latitude": 2.05,
+    "longitude": 45.32,
+    "population": 19000000,
+    "sousRegion": "Afrique de l'Est",
+    "langues": [
+      "Somali",
+      "Arabe"
+    ],
+    "monnaies": [
+      "Shilling somalien"
+    ]
+  },
+  {
+    "code": "SSD",
+    "code2": "ss",
+    "nom": "Soudan du Sud",
+    "nomOfficiel": "République du Soudan du Sud",
+    "capitale": "Djouba",
+    "latitude": 4.85,
+    "longitude": 31.58,
+    "population": 11900000,
+    "sousRegion": "Afrique de l'Est",
+    "langues": [
+      "Anglais"
+    ],
+    "monnaies": [
+      "Livre sud-soudanaise"
+    ]
+  },
+  {
+    "code": "TZA",
+    "code2": "tz",
+    "nom": "Tanzanie",
+    "nomOfficiel": "République-Unie de Tanzanie",
+    "capitale": "Dodoma",
+    "latitude": -6.16,
+    "longitude": 35.75,
+    "population": 68600000,
+    "sousRegion": "Afrique de l'Est",
+    "langues": [
+      "Swahili",
+      "Anglais"
+    ],
+    "monnaies": [
+      "Shilling tanzanien"
+    ]
+  },
+  {
+    "code": "UGA",
+    "code2": "ug",
+    "nom": "Ouganda",
+    "nomOfficiel": "République de l'Ouganda",
+    "capitale": "Kampala",
+    "latitude": 0.35,
+    "longitude": 32.58,
+    "population": 50000000,
+    "sousRegion": "Afrique de l'Est",
+    "langues": [
+      "Anglais",
+      "Swahili"
+    ],
+    "monnaies": [
+      "Shilling ougandais"
+    ]
+  },
+  {
+    "code": "ZMB",
+    "code2": "zm",
+    "nom": "Zambie",
+    "nomOfficiel": "République de Zambie",
+    "capitale": "Lusaka",
+    "latitude": -15.39,
+    "longitude": 28.32,
+    "population": 21300000,
+    "sousRegion": "Afrique de l'Est",
+    "langues": [
+      "Anglais"
+    ],
+    "monnaies": [
+      "Kwacha zambien"
+    ]
+  },
+  {
+    "code": "ZWE",
+    "code2": "zw",
+    "nom": "Zimbabwe",
+    "nomOfficiel": "République du Zimbabwe",
+    "capitale": "Harare",
+    "latitude": -17.83,
+    "longitude": 31.05,
+    "population": 16600000,
+    "sousRegion": "Afrique de l'Est",
+    "langues": [
+      "Anglais",
+      "Shona",
+      "Ndébélé"
+    ],
+    "monnaies": [
+      "Dollar zimbabwéen (ZiG)"
+    ]
+  },
+  {
+    "code": "ZAF",
+    "code2": "za",
+    "nom": "Afrique du Sud",
+    "nomOfficiel": "République d'Afrique du Sud",
+    "capitale": "Pretoria",
+    "latitude": -25.75,
+    "longitude": 28.19,
+    "population": 64000000,
+    "sousRegion": "Afrique australe",
+    "langues": [
+      "Zoulou",
+      "Xhosa",
+      "Afrikaans",
+      "Anglais",
+      "et 8 autres"
+    ],
+    "monnaies": [
+      "Rand (R)"
+    ]
+  },
+  {
+    "code": "BWA",
+    "code2": "bw",
+    "nom": "Botswana",
+    "nomOfficiel": "République du Botswana",
+    "capitale": "Gaborone",
+    "latitude": -24.65,
+    "longitude": 25.91,
+    "population": 2500000,
+    "sousRegion": "Afrique australe",
+    "langues": [
+      "Anglais",
+      "Setswana"
+    ],
+    "monnaies": [
+      "Pula"
+    ]
+  },
+  {
+    "code": "SWZ",
+    "code2": "sz",
+    "nom": "Eswatini",
+    "nomOfficiel": "Royaume d'Eswatini",
+    "capitale": "Mbabane",
+    "latitude": -26.31,
+    "longitude": 31.14,
+    "population": 1200000,
+    "sousRegion": "Afrique australe",
+    "langues": [
+      "Swati",
+      "Anglais"
+    ],
+    "monnaies": [
+      "Lilangeni"
+    ]
+  },
+  {
+    "code": "LSO",
+    "code2": "ls",
+    "nom": "Lesotho",
+    "nomOfficiel": "Royaume du Lesotho",
+    "capitale": "Maseru",
+    "latitude": -29.31,
+    "longitude": 27.48,
+    "population": 2300000,
+    "sousRegion": "Afrique australe",
+    "langues": [
+      "Sesotho",
+      "Anglais"
+    ],
+    "monnaies": [
+      "Loti"
+    ]
+  },
+  {
+    "code": "NAM",
+    "code2": "na",
+    "nom": "Namibie",
+    "nomOfficiel": "République de Namibie",
+    "capitale": "Windhoek",
+    "latitude": -22.56,
+    "longitude": 17.08,
+    "population": 3000000,
+    "sousRegion": "Afrique australe",
+    "langues": [
+      "Anglais"
+    ],
+    "monnaies": [
+      "Dollar namibien"
+    ]
+  }
+]
