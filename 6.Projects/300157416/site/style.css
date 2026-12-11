@@ -1,0 +1,69 @@
+/* TechNord Services - feuille de style commune */
+:root {
+  --bleu: #1d3557;
+  --bleu-clair: #457b9d;
+  --fond: #f1faee;
+  --accent: #e63946;
+  --vert: #2a9d8f;
+  --texte: #1b1b1b;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: "Segoe UI", Roboto, Arial, sans-serif;
+  color: var(--texte);
+  background: var(--fond);
+  line-height: 1.6;
+}
+header {
+  background: var(--bleu);
+  color: #fff;
+  padding: 1.2rem 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+header h1 { margin: 0; font-size: 1.6rem; }
+header h1 span { color: #a8dadc; }
+nav a {
+  color: #fff;
+  text-decoration: none;
+  margin-left: 1.2rem;
+  font-weight: 600;
+}
+nav a:hover, nav a.actif { border-bottom: 2px solid #a8dadc; }
+main { max-width: 960px; margin: 2rem auto; padding: 0 1.5rem; }
+.hero {
+  background: linear-gradient(135deg, var(--bleu-clair), var(--bleu));
+  color: #fff;
+  border-radius: 10px;
+  padding: 2.5rem 2rem;
+}
+.hero h2 { margin-top: 0; font-size: 2rem; }
+.grille {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 1.2rem;
+  margin-top: 2rem;
+}
+.carte {
+  background: #fff;
+  border-radius: 10px;
+  padding: 1.3rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, .08);
+}
+.carte h3 { margin-top: 0; color: var(--bleu); }
+table { width: 100%; border-collapse: collapse; background: #fff; }
+th, td { padding: .6rem .8rem; border-bottom: 1px solid #ddd; text-align: left; }
+th { background: var(--bleu); color: #fff; }
+.ok { color: var(--vert); font-weight: 700; }
+.ko { color: var(--accent); font-weight: 700; }
+.petit { font-size: .85rem; color: #555; }
+footer {
+  text-align: center;
+  padding: 1.5rem;
+  font-size: .85rem;
+  color: #555;
+}
+code { background: #e8eef3; padding: .1rem .35rem; border-radius: 4px; }

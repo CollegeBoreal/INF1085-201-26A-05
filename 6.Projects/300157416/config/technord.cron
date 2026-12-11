@@ -1,0 +1,8 @@
+# /etc/cron.d/technord : tâches automatiques du serveur TechNord
+SHELL=/bin/bash
+PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+
+# Sauvegarde du site et de la configuration : chaque nuit à 2 h
+0 2 * * *   root  /usr/local/bin/sauvegarde.sh
+# Surveillance (et réparation automatique) : toutes les 5 minutes
+*/5 * * * * root  /usr/local/bin/surveillance.sh
