@@ -1,7 +1,7 @@
 # 🔌 Diagnostics : le serveur ne démarre pas
 
 > **Étudiant :** 300157416 (lounisyounes) · Groupe 4
-> **Serveur étudié :** `server56` (10.7.236.200), HP ProLiant du rack 2
+> **Serveur étudié :** `server56` (10.7.236.200), HP ProLiant du rack 2 
 
 ## 📑 Table des matières
 - [🎯 Objectif](#-objectif)
