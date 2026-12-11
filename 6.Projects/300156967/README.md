@@ -6,7 +6,7 @@
 **Établissement :** Collège Boréal  
 **Machine virtuelle :** VM 108 (Malika)  
 **Serveur Proxmox :** server56  
-**Nom d'hôte :** malika108  
+**Nom d'hôte :** malika108
 
 ## 1. Présentation du projet
 
@@ -29,7 +29,7 @@ Ce projet constitue une démonstration pédagogique. Les offres et les réservat
 ## 3. Environnement de travail
 
 | Élément | Configuration |
-|---|---|
+| --- | --- |
 | Hyperviseur | Proxmox VE |
 | Serveur physique | server56 |
 | Machine virtuelle | VM 108 |
@@ -45,13 +45,13 @@ Ce projet constitue une démonstration pédagogique. Les offres et les réservat
 
 ### Vérification de l'environnement
 
-![Environnement de travail](images/01-environnement.png)
+![Vérification de l'environnement](images/04-services.png)
 
 ## 4. Installation des outils
 
 J'ai préparé un environnement virtuel Python afin d'isoler les dépendances de l'application. J'ai ensuite installé Flask, Gunicorn et les outils nécessaires à l'utilisation de SQLite.
 
-![Installation des outils](images/02-installation.png)
+![Installation des outils](images/01-installation.png)
 
 ## 5. Développement de l'application
 
@@ -60,8 +60,6 @@ J'ai préparé un environnement virtuel Python afin d'isoler les dépendances de
 Le back-end a été développé avec Python et Flask dans le fichier `app.py`.
 
 Il assure la gestion des destinations, le traitement des formulaires, l'enregistrement des réservations, leur consultation et leur annulation.
-
-![Développement du back-end](images/03-backend.png)
 
 ### 5.2. Front-end
 
@@ -76,19 +74,15 @@ L'application contient six fichiers HTML :
 - `mes_reservations.html` : consultation des réservations.
 - `contact.html` : informations sur l'agence et le projet.
 
-![Création des templates](images/04-templates.png)
-
 ### 5.3. Tests des routes
 
 Les différentes routes de l'application ont été testées avec le client de test Flask. Toutes les pages testées ont retourné le code HTTP 200.
-
-![Tests des routes](images/05-tests-routes.png)
 
 ### 5.4. Ressources graphiques
 
 Des images ont été intégrées pour illustrer les destinations et améliorer l'apparence du site.
 
-![Photos des destinations](images/06-photos.png)
+![Ressources graphiques de TravelDream](images/09-destinations.png)
 
 ## 6. Architecture de l'application
 
@@ -108,13 +102,17 @@ flowchart TD
 
 J'ai configuré Gunicorn pour exécuter l'application TravelDream et créé un service systemd permettant de gérer son fonctionnement.
 
+![Configuration du service](images/03-service.png)
+
 Nginx a été configuré comme reverse proxy afin de rendre l'application accessible depuis le réseau.
+
+![Configuration du déploiement](images/02-configuration.png)
 
 La commande `sudo nginx -t` a confirmé que la configuration était valide.
 
 Le test HTTP a retourné le résultat `HTTP/1.1 200 OK`.
 
-![Configuration Nginx](images/07-nginx.png)
+![Configuration Nginx et test HTTP](images/05-nginx.png)
 
 ## 8. Présentation des fonctionnalités
 
@@ -122,143 +120,4 @@ Le test HTTP a retourné le résultat `HTTP/1.1 200 OK`.
 
 La page d'accueil présente l'agence TravelDream et permet aux visiteurs de découvrir les offres de voyages.
 
-![Page d'accueil](images/08-accueil.png)
-
-### 8.2. Catalogue des destinations
-
-L'application propose six destinations touristiques.
-
-| Destination | Prix par personne |
-|---|---:|
-| Maldives | 1 499 $ CAD |
-| Dubai | 1 299 $ CAD |
-| Paris | 899 $ CAD |
-| Grèce | 1 199 $ CAD |
-| Bali | 1 399 $ CAD |
-| Turquie | 999 $ CAD |
-
-![Catalogue des destinations](images/09-destinations.png)
-
-### 8.3. Recherche et filtrage
-
-L'utilisateur peut rechercher une destination par son nom et filtrer les offres selon son budget.
-
-Le test effectué avec la destination Bali et un budget maximal de 1 500 $ a affiché le résultat correspondant.
-
-![Recherche et filtrage](images/10-recherche.png)
-
-### 8.4. Formulaire de réservation
-
-L'utilisateur sélectionne une destination et renseigne les informations nécessaires à la réservation :
-
-- Nom complet.
-- Adresse courriel.
-- Date de départ.
-- Nombre de voyageurs.
-
-![Formulaire de réservation](images/11-formulaire.png)
-
-### 8.5. Calcul du prix total
-
-Le prix total est calculé en fonction du prix de la destination et du nombre de voyageurs.
-
-Pour le test effectué avec Bali et un voyageur, le montant total est de 1 399 $ CAD.
-
-![Calcul du prix total](images/12-calcul-total.png)
-
-### 8.6. Consultation des réservations
-
-Après confirmation, la réservation est enregistrée et affichée dans la rubrique Mes réservations.
-
-![Réservation enregistrée](images/13-reservation.png)
-
-### 8.7. Annulation d'une réservation
-
-L'utilisateur peut annuler une réservation en cliquant sur le bouton Annuler. Une fenêtre de confirmation apparaît avant la suppression.
-
-![Confirmation d'annulation](images/14-annulation.png)
-
-Après confirmation, la réservation est supprimée et la page affiche le message Aucune réservation.
-
-![Résultat après annulation](images/15-apres-annulation.png)
-
-### 8.8. Page de contact
-
-La page de contact présente les informations de l'agence, les horaires et les technologies utilisées pour réaliser le projet.
-
-![Page de contact](images/16-contact.png)
-
-## 9. Base de données SQLite
-
-La base de données `database.db` contient une table nommée `reservations`.
-
-| Attribut | Type | Description |
-|---|---|---|
-| id | INTEGER | Identifiant unique |
-| proprietaire | TEXT | Identifiant du propriétaire de la réservation |
-| nom | TEXT | Nom du client |
-| email | TEXT | Adresse courriel |
-| destination | TEXT | Destination sélectionnée |
-| date_depart | TEXT | Date de départ |
-| voyageurs | INTEGER | Nombre de voyageurs |
-| total | INTEGER | Montant total |
-
-![Structure de la base de données](images/17-schema-sqlite.png)
-
-## 10. Vérifications finales
-
-Les commandes suivantes ont permis de vérifier le fonctionnement du serveur et de l'application.
-
-```bash
-hostname
-sudo systemctl is-active nginx traveldream
-sqlite3 database.db ".tables"
-curl -s -o /dev/null -w "HTTP %{http_code}\n" http://10.7.236.41
-```
-
-La requête suivante permet de vérifier les réservations enregistrées dans SQLite.
-
-```sql
-SELECT id, destination, date_depart, voyageurs, total
-FROM reservations;
-```
-
-### Résultats
-
-| Test | Résultat |
-|---|---|
-| Service Nginx | Actif |
-| Service TravelDream | Actif |
-| Configuration Nginx | Valide |
-| Accès HTTP | 200 OK |
-| Base de données SQLite | Fonctionnelle |
-| Recherche de destination | Réussie |
-| Filtrage par budget | Réussi |
-| Création d'une réservation | Réussie |
-| Consultation d'une réservation | Réussie |
-| Annulation d'une réservation | Réussie |
-| Enregistrement dans SQLite | Réussi |
-
-La dernière vérification a confirmé l'enregistrement de la réservation numéro 2 pour Bali, avec un départ le 4 février 2027, un voyageur et un montant total de 1 399 $ CAD.
-
-![Vérification finale](images/18-verification-finale.png)
-
-## 11. Accès à l'application
-
-L'application est accessible depuis le réseau du laboratoire à l'adresse suivante :
-
-http://10.7.236.41
-
-## 12. Sécurité et limites
-
-L'application est destinée à un usage pédagogique. Elle fonctionne actuellement en HTTP sur le réseau du laboratoire.
-
-Les données personnelles de test, la base de données utilisée pendant les essais, les clés secrètes et l'environnement virtuel Python ne doivent pas être publiés sur GitHub.
-
-## Conclusion
-
-La réalisation du projet TravelDream m'a permis de mettre en pratique les connaissances acquises dans le cours INF1085, notamment l'administration d'un serveur Ubuntu, la virtualisation avec Proxmox, la configuration de Nginx, la gestion des services Linux et le déploiement d'une application web dynamique.
-
-Les tests effectués ont confirmé le fonctionnement de l'application, de la base de données et des principales fonctionnalités de réservation.
-
-Ce projet démontre ma capacité à développer, configurer, déployer et vérifier une application web dans un environnement serveur Linux.
+![Page d'accueil TravelDream](images/08-ication web dans un environnement serveur Linux.
