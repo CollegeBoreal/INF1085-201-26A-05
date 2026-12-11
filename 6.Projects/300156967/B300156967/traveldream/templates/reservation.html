@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="container">
+    <h1 class="section-title">Réserver votre voyage</h1>
+
+    <div class="form-card">
+        <h2>Destination : {{ destination.nom }}</h2>
+        <p>Prix par personne : {{ destination.prix }} $ CAD</p>
+
+        <form method="POST">
+            <input type="hidden" name="csrf" value="{{ session.csrf }}">
+
+            <label>Nom complet</label>
+            <input type="text" name="nom" required>
+
+            <label>Adresse courriel</label>
+            <input type="email" name="email" required>
+
+            <label>Date de départ</label>
+            <input type="date" name="date_depart" id="date_depart" required>
+
+            <label>Nombre de voyageurs</label>
+            <input type="number" name="voyageurs" id="voyageurs" min="1" max="20" value="1" required>
+
+            <h3>Total : <span id="total" data-prix="{{ destination.prix }}">{{ destination.prix }}</span> $ CAD</h3>
+
+            <button class="btn" type="submit">Confirmer la réservation</button>
+        </form>
+    </div>
+</section>
+{% endblock %}

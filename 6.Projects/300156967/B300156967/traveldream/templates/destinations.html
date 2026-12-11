@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="container">
+    <h1 class="section-title">Nos destinations</h1>
+    <p class="subtitle">Trouvez le voyage de vos rêves.</p>
+
+    <div class="filters">
+        <input id="recherche" type="search" placeholder="Rechercher une destination...">
+        <select id="budget">
+            <option value="99999">Tous les budgets</option>
+            <option value="1000">Maximum 1 000 $</option>
+            <option value="1300">Maximum 1 300 $</option>
+            <option value="1500">Maximum 1 500 $</option>
+        </select>
+    </div>
+
+    <div class="cards">
+        {% for d in destinations %}
+        <article class="destination" data-nom="{{ d.nom }}" data-prix="{{ d.prix }}">
+            <img src="{{ url_for('static', filename='images/' + d.image) }}" alt="{{ d.nom }}">
+            <div class="card-body">
+                <h3>{{ d.nom }}</h3>
+                <p>{{ d.description }}</p>
+                <strong class="price">{{ d.prix }} $ CAD</strong>
+                <p>Par personne</p>
+                <a class="btn" href="{{ url_for('reservation', id=d.id) }}">Réserver</a>
+            </div>
+        </article>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

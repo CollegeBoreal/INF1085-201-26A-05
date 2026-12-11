@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TravelDream - Agence de voyages</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <header>
+        <nav>
+            <a class="logo" href="/">✈ TravelDream</a>
+            <div class="navigation">
+                <a href="/">Accueil</a>
+                <a href="/destinations">Destinations</a>
+                <a href="/mes-reservations">Mes réservations</a>
+                <a href="/contact">Contact</a>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer>
+        <h2>✈ TravelDream</h2>
+        <p>Voyagez autrement, rêvez plus grand.</p>
+        <p>Projet INF1085 - Malika Haddadi</p>
+        <p>Collège Boréal | 2026</p>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

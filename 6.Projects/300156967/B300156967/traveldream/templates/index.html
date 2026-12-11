@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="hero">
+    <div>
+        <span class="tag">Votre prochaine aventure commence ici</span>
+        <h1>Explorez le monde<br>avec TravelDream</h1>
+        <p>Découvrez des destinations exceptionnelles et créez des souvenirs inoubliables.</p>
+        <a class="btn" href="/destinations">Découvrir nos voyages</a>
+    </div>
+</section>
+
+<section class="container">
+    <h2 class="section-title">Nos destinations populaires</h2>
+    <p class="subtitle">Choisissez votre prochaine aventure.</p>
+
+    <div class="cards">
+        {% for d in destinations %}
+        <article class="destination">
+            <img src="{{ url_for('static', filename='images/' + d.image) }}" alt="{{ d.nom }}">
+            <div class="card-body">
+                <h3>{{ d.nom }}</h3>
+                <p>{{ d.description }}</p>
+                <strong class="price">{{ d.prix }} $ CAD</strong>
+                <p>Par personne</p>
+                <a class="btn" href="{{ url_for('reservation', id=d.id) }}">Réserver</a>
+            </div>
+        </article>
+        {% endfor %}
+    </div>
+</section>
+
+<section class="advantages">
+    <h2>Pourquoi choisir TravelDream ?</h2>
+    <div class="cards">
+        <div><h3>🌍 Destinations de rêve</h3><p>Explorez les plus beaux endroits du monde.</p></div>
+        <div><h3>💳 Prix avantageux</h3><p>Des offres adaptées à votre budget.</p></div>
+        <div><h3>✈ Réservation facile</h3><p>Organisez votre voyage en quelques clics.</p></div>
+    </div>
+</section>
+{% endblock %}
