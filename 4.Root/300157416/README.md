@@ -12,7 +12,7 @@
 - [🧗 Problèmes rencontrés](#-problèmes-rencontrés)
 - [📚 Ce que j'ai appris](#-ce-que-jai-appris)
 
-## 🎯 Objectif
+## 🎯 Objectif 
 
 Sur le Proxmox de mon groupe (groupe 4, `10.7.236.200`, `server56`), remplacer l'usage du compte partagé `root@pam` par **mon propre compte administrateur** `B300157416@pam`, accessible :
 - par l'interface web (`https://10.7.236.200:8006`, realm *Linux PAM*) une fois mon mot de passe défini avec `passwd` ;
