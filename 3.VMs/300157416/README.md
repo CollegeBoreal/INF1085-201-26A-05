@@ -3,7 +3,7 @@
 > ⚠️ **Note pour le professeur : changement d'adresse IP**
 >
 > L'adresse prévue pour moi dans la liste, **`10.7.236.192`**, est déjà utilisée par une autre machine (Debian, MAC `bc:24:11:87:15:c6`). Cette machine ne fait partie d'**aucune VM du Proxmox du groupe 4** (`10.7.236.200`).
-> Pour éviter un conflit d'adresses, ma VM utilise **`10.7.236.208`** : j'ai vérifié par ARP qu'elle était libre, et elle n'est attribuée à personne dans `students.ps1`.
+> Pour éviter un conflit d'adresses, ma VM utilise **`10.7.236.208`** : j'ai vérifié par ARP qu'elle était libre, et elle n'est attribuée à personne dans `students.ps1`. 
 > 👉 Pour la vérification automatique, la ligne qui me concerne devient : `"10.7.236.208|ubuntu|106"`.
 
 ## 📑 Table des matières
