@@ -1,0 +1,18 @@
+# /etc/fail2ban/jail.local
+# Bannir pendant 1 h une adresse qui échoue 3 fois en 10 min
+[DEFAULT]
+bantime  = 1h
+findtime = 10m
+maxretry = 3
+ignoreip = 127.0.0.1/8 ::1
+backend  = systemd
+
+[sshd]
+enabled = true
+port    = ssh
+
+[nginx-botsearch]
+enabled  = true
+port     = http,https
+logpath  = /var/log/nginx/technord_access.log
+backend  = auto

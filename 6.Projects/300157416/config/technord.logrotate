@@ -1,0 +1,8 @@
+# /etc/logrotate.d/technord
+/var/log/technord/*.log {
+    weekly
+    rotate 4
+    compress
+    missingok
+    notifempty
+}
