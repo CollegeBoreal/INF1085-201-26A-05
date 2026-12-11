@@ -2,7 +2,7 @@
 
 > **Étudiant :** 300157416 (lounisyounes) · Groupe 4
 > **Serveur :** `server56` · **https://10.7.236.200:8006** · rack 2 · HP ProLiant DL360 **G7** (2 × Xeon E5540, 64 Go)
-
+ 
 Le Proxmox de notre groupe a été installé au laboratoire sur ce serveur. Ce document présente la **procédure**, explique les **paramètres de démarrage**, puis **vérifie sur la vraie machine** que l'installation est correcte. Ce Proxmox est celui que j'ai utilisé pour mes devoirs 3, 4 et 5 : la VM 106, le compte `B300157416@pam` et le stockage NVMe.
 
 ## 📑 Table des matières
