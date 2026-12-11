@@ -1,7 +1,7 @@
 
 # 🔐 Laboratoire 4 – Sécurisation de l'accès Root
 
-## Informations
+## 👤 Informations personnelles
 
 - Étudiante : Hana Rekhila
 - Matricule : 300155466
@@ -11,144 +11,112 @@
 - Machine virtuelle : 108 (hana)
 - Proxmox VE : 9.2.2
 
-## 1. Objectif du laboratoire
+## 🎯 Objectif
 
-L'objectif de ce laboratoire est de sécuriser l'accès à Proxmox VE en utilisant un compte individuel plutôt que le compte root et en configurant une connexion SSH avec une clé publique.
+L'objectif de ce laboratoire est de sécuriser l'accès au système Linux en utilisant un compte personnel plutôt que le compte root et en vérifiant les permissions des utilisateurs.
 
-## 2. Vérification du compte Linux
+## 1. Accès Root
 
-J'ai vérifié l'existence de mon compte Boréal avec la commande suivante :
+Cette étape concerne l'accès au compte administrateur root et la gestion des privilèges sous Linux.
+
+<img src="images/01-acces-root.png" width="650">
+
+## 2. Connexion avec mon compte personnel
+
+J'ai utilisé mon compte personnel pour accéder au serveur Proxmox.
+
+<img src="images/01-connexion-personnelle.png" width="650">
+
+## 3. Vérification de la machine virtuelle
+
+J'ai vérifié l'état de ma machine virtuelle 108, nommée hana, dans l'interface Proxmox.
+
+<img src="images/02-etat-machine-virtuelle.png" width="650">
+
+## 4. Informations du système
+
+Cette étape permet de consulter les informations du système Linux.
+
+<img src="images/02-informations-systeme.png" width="650">
+
+## 5. Vérification de l'utilisateur
+
+Les commandes suivantes permettent de vérifier l'identité de l'utilisateur et ses groupes.
 
 ```bash
-id B300155466
+whoami
+id
+groups
 ```
 
-Le résultat confirme que mon utilisateur existe sur le serveur Linux.
+<img src="images/03-verification-utilisateur.png" width="650">
 
-<img src="images/01-utilisateur.png" width="650">
+## 6. Vérification des permissions sudo
 
-## 3. Connexion à Proxmox VE
+La commande suivante permet de vérifier les privilèges administratifs de l'utilisateur.
 
-J'ai accédé à l'interface Web de Proxmox :
-
-https://10.7.236.199:8006
-
-Je me suis connectée avec mon compte personnel :
-
-`B300155466@pam`
-
-<img src="images/02-proxmox.png" width="650">
-
-## 4. Vérification du compte Proxmox
-
-Dans Datacenter > Users, j'ai vérifié que mon compte est actif et appartient au domaine PAM.
-
-<img src="images/03-users.png" width="650">
-
-## 5. Vérification des permissions
-
-J'ai consulté les permissions de mon utilisateur dans Proxmox.
-
-Mon compte possède des permissions sur ma machine virtuelle 108.
-
-<img src="images/04-permissions.png" width="650">
-
-## 6. Connexion SSH avec mot de passe
-
-Depuis Windows PowerShell, j'ai utilisé la commande suivante :
-
-```powershell
-ssh B300155466@10.7.236.199
+```bash
+sudo -l
 ```
 
-La connexion au serveur server46 a réussi.
+<img src="images/04-permissions-sudo.png" width="650">
 
-<img src="images/05-ssh.png" width="650">
+## 7. Test de la commande sudo
 
-## 7. Vérification des clés SSH
+La commande suivante permet de tester l'exécution d'une commande avec les privilèges root.
 
-J'ai vérifié les clés SSH déjà présentes sur mon ordinateur.
-
-```powershell
-Get-ChildItem ~/.ssh
+```bash
+sudo whoami
 ```
 
-Les fichiers utilisés sont :
+<img src="images/06-test-sudo.png" width="650">
 
-- ma_cle.pk : clé privée
-- ma_cle.pub : clé publique
+## 8. Console avec mon compte personnel
 
-<img src="images/06-cles.png" width="650">
+J'ai utilisé mon compte personnel pour accéder à mon environnement de travail.
 
-## 8. Installation de la clé publique
+<img src="images/08-console-compte-personnel.png" width="650">
 
-J'ai transféré ma clé publique vers le serveur depuis PowerShell.
+## 9. Configuration de la connexion SSH
+
+J'ai ajouté ma clé publique SSH dans le fichier authorized_keys du serveur.
+
+Depuis PowerShell :
 
 ```powershell
 Get-Content "$HOME\.ssh\ma_cle.pub" | ssh B300155466@10.7.236.199 "umask 077; mkdir -p ~/.ssh; cat >> ~/.ssh/authorized_keys"
 ```
 
-La clé publique a été ajoutée au fichier authorized_keys.
-
-## 9. Connexion SSH sans mot de passe
-
-J'ai testé la connexion avec ma clé privée.
+J'ai ensuite testé la connexion sans authentification par mot de passe.
 
 ```powershell
 ssh -o PasswordAuthentication=no -i "$HOME\.ssh\ma_cle.pk" B300155466@10.7.236.199
 ```
 
-La connexion a réussi sans demander le mot de passe du compte Linux.
+La connexion SSH a réussi sans demander le mot de passe du compte.
 
-<img src="images/07-ssh-sans-password.png" width="650">
+## 10. Vérification des permissions Proxmox
 
-## 10. Vérification des privilèges Root
+J'ai vérifié mon compte B300155466@pam dans l'interface Web de Proxmox.
 
-Dans ma machine virtuelle Ubuntu, j'ai exécuté les commandes suivantes :
+Les permissions affichées concernent ma machine virtuelle :
 
-```bash
-whoami
-sudo whoami
-sudo ls -ld /root
-ls /root
+```text
+/vms/108
 ```
 
-Résultats :
+Mon compte ne possède pas les droits sudo sur le serveur physique. Je n'ai donc pas pu confirmer le rôle Administrator global avec les commandes pveum.
 
-- whoami retourne ubuntu.
-- sudo whoami retourne root.
-- Le répertoire /root appartient à root.
-- L'accès sans sudo est refusé.
+## 11. Bonnes pratiques de sécurité
 
-<img src="images/08-root.png" width="650">
-
-## 11. Limitation des droits sur le serveur
-
-Les commandes de vérification demandées sont :
-
-```bash
-pveum user list
-pveum role list
-pveum acl list
-```
-
-Mon compte Linux ne possède pas les droits sudo sur le serveur physique. La vérification en ligne de commande est donc limitée.
-
-J'ai utilisé l'interface Web de Proxmox pour vérifier mon compte et les permissions accordées sur ma VM 108.
-
-Le rôle Administrator global sur le chemin / n'a pas été confirmé.
-
-## 12. Bonnes pratiques de sécurité
-
-- Utiliser un compte individuel.
-- Ne pas partager le mot de passe root.
+- Utiliser un compte personnel.
+- Éviter l'utilisation permanente du compte root.
 - Utiliser une clé SSH.
 - Protéger la clé privée.
 - Limiter les permissions aux ressources nécessaires.
-- Réserver le compte root aux interventions administratives nécessaires.
+- Ne jamais partager les mots de passe.
 
-## Conclusion
+## ✅ Conclusion
 
-Ce laboratoire m'a permis de comprendre la différence entre un utilisateur normal et le compte root.
+Ce laboratoire m'a permis de comprendre la gestion des utilisateurs, les permissions Linux et la sécurisation des connexions SSH. J'ai réussi à accéder au serveur avec mon compte personnel et à configurer une connexion SSH sans mot de passe. J'ai également vérifié les permissions accordées à ma machine virtuelle dans Proxmox.
 
-J'ai réussi à accéder à Proxmox avec mon compte personnel, à vérifier mes permissions sur ma machine virtuelle et à établir une connexion SSH sans mot de passe grâce à ma clé SSH.
