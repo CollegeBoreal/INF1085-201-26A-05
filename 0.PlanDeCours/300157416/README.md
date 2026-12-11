@@ -1,6 +1,6 @@
 # 📘 Plan de cours : INF1085 Administration Linux
 
-> **Étudiant :** 300157416 · GitHub [`lounisyounes`](https://github.com/lounisyounes) · Groupe 4
+> **Étudiant :** 300157416 · GitHub [`lounisyounes`](https://github.com/lounisyounes) · Groupe 4 
 
 ## 📑 Table des matières
 - [🐙 Mon compte GitHub](#-mon-compte-github)
