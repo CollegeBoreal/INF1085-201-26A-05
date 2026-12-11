@@ -16,6 +16,8 @@ curl -I -s http://localhost
 curl -s http://localhost
 ```
 
-## 2. Preuve du déploiement et du rendu HTTP
+![Service Nginx actif et réponse HTTP 200 OK](images/01-nginx-projet.png)
 
-![Service Nginx actif, réponse HTTP 200 OK et HTML du projet 300155524](images/01-nginx-projet.png)
+## 2. Rendu de la page web dans le navigateur (http://10.7.236.179)
+
+![Rendu web du projet 300155524 dans le navigateur](images/02-navigateur-projet.png)
