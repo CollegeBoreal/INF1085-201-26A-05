@@ -3,7 +3,7 @@
 > **Étudiant :** 300157416 (lounisyounes) · Groupe 4
 > **Serveur :** VM 106 `VM-300157416` · Ubuntu 24.04.5 LTS · **https://10.7.236.208** · disque sur `nvme-storage` (Proxmox `10.7.236.200`)
 
-TechNord Services est une **petite entreprise fictive** de soutien informatique. Elle a besoin d'un site web qui soit :
+TechNord Services est une **petite entreprise fictive** de soutien informatique. Elle a besoin d'un site web qui soit : 
 
 1. **en ligne** (Nginx, HTTPS) ;
 2. **géré à plusieurs**, chaque employé ayant les droits de son rôle et pas plus ;
