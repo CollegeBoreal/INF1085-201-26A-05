@@ -1,0 +1,26 @@
+================================
+       VIGIE-LINUX
+     INFORMATIONS SYSTEME
+================================
+
+Nom de la machine : abdenour
+Date et heure : ven. 11 déc. 2026 00:02:58 UTC
+
+---- SYSTEME ----
+Linux abdenour 6.8.0-155-generic #155-Ubuntu SMP PREEMPT_DYNAMIC Wed Dec  2 12:32:28 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux
+
+---- MEMOIRE RAM ----
+               total        used        free      shared  buff/cache   available
+Mem:           1,9Gi       307Mi       1,1Gi       1,0Mi       669Mi       1,6Gi
+Swap:          1,8Gi          0B       1,8Gi
+
+---- ESPACE DISQUE ----
+Filesystem                         Size  Used Avail Use% Mounted on
+/dev/mapper/ubuntu--vg-ubuntu--lv  9,8G  4,6G  4,8G  49% /
+
+---- UTILISATEUR ----
+abdenour
+
+================================
+       FIN DU RAPPORT
+================================
