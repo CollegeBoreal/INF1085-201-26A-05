@@ -2,7 +2,7 @@
 
 > **VMID utilisé : 106** (`VM-300157416`, `ubuntu@10.7.236.208`), sur le Proxmox du groupe 4 (`10.7.236.200`, `server56`).
 > ⚠️ Note pour le professeur : dans `students.ps1`, ma ligne indique encore le VMID `0` et l'IP `10.7.236.192` (voir la note du devoir 3.VMs). La bonne ligne est `"10.7.236.208|ubuntu|106"`.
-
+ 
 ## ⚡ En bref
 
 | | Avant | Après |
