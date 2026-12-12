@@ -1,4 +1,4 @@
-# Precision au 12-12-2026 11:29
+# Precision au 12-12-2026 11:49
 
 | Table des matieres | Description |
 |--------------------|-------------|
@@ -16,7 +16,7 @@
 
 | # | Boreal :id: | :link: VM |  :link: PVE | VM :id: | :lock: SSH |
 |---|-------------|-----------|------------|----------|------------|
-| 1 | [300141685](../300141685/README.md) :point_right: [<image src='https://avatars0.githubusercontent.com/u/157196575?s=460&v=4' width=20 height=20></image>](https://github.com/soulemaneBRY) | ubuntu@10.7.236.161 | [10.7.236.197](https://10.7.236.197:8006) | 126 | :no_entry: |
+| 1 | [300141685](../300141685/README.md) :point_right: [<image src='https://avatars0.githubusercontent.com/u/157196575?s=460&v=4' width=20 height=20></image>](https://github.com/soulemaneBRY) | ubuntu@10.7.237.148 | [10.7.236.197](https://10.7.236.197:8006) | 126 | :white_check_mark: |
 | 2 | [300147065](../300147065/README.md) :point_right: [<image src='https://avatars0.githubusercontent.com/u/266599103?s=460&v=4' width=20 height=20></image>](https://github.com/Ahmedboreal) | ubuntu@10.7.236.162 | [10.7.236.197](https://10.7.236.197:8006) | 0 | :no_entry: |
 | 3 | [300150411](../300150411/README.md) :point_right: [<image src='https://avatars0.githubusercontent.com/u/211593030?s=460&v=4' width=20 height=20></image>](https://github.com/brhnkess) | ubuntu@10.7.236.163 | [10.7.236.197](https://10.7.236.197:8006) | 104 | :no_entry: |
 | 4 | [300150477](../300150477/README.md) :point_right: [<image src='https://avatars0.githubusercontent.com/u/195692630?s=460&v=4' width=20 height=20></image>](https://github.com/Trafalgar-D-Low) | trafalgar@10.7.236.164 | [10.7.236.197](https://10.7.236.197:8006) | 111 | :white_check_mark: |
@@ -49,4 +49,4 @@
 | 31 | [300157374](../300157374/README.md) :point_right: [<image src='https://avatars0.githubusercontent.com/u/255961683?s=460&v=4' width=20 height=20></image>](https://github.com/yanisna) | ubuntu@10.7.236.191 | [10.7.236.200](https://10.7.236.200:8006) | 0 | :no_entry: |
 | 32 | [300157416](../300157416/README.md) :point_right: [<image src='https://avatars0.githubusercontent.com/u/232939450?s=460&v=4' width=20 height=20></image>](https://github.com/lounisyounes) | ubuntu@10.7.236.208 | [10.7.236.200](https://10.7.236.200:8006) | 106 | :white_check_mark: |
 | 33 | [300157424](../300157424/README.md) :point_right: [<image src='https://avatars0.githubusercontent.com/u/258873685?s=460&v=4' width=20 height=20></image>](https://github.com/MA-JID-06) | ubuntu@10.7.236.193 | [10.7.236.200](https://10.7.236.200:8006) | 105 | :white_check_mark: |
-| :abacus: | \$\displaystyle\sum_{i=1}^{33} s_i\$ = 20 📈 60.61% |
+| :abacus: | \$\displaystyle\sum_{i=1}^{33} s_i\$ = 21 📈 63.64% |
