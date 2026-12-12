@@ -114,3 +114,6 @@ nvme-storage:vm-102-disk-0
 Le disque `scsi0` de la VM 102 `Ahmed-Linux` a été déplacé avec succès de `local-lvm` vers `nvme-storage`.
 
 La configuration a été vérifiée après la migration et la machine virtuelle a redémarré correctement. Le disque apparaît maintenant dans le stockage NVMe de Proxmox.
+## Vérification complémentaire
+
+La commande `qm list` confirme que la VM 102 Ahmed-Linux est en cours d'exécution (running), avec 4000 Mo de RAM et un disque de 32 Go.

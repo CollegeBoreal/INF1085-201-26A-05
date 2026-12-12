@@ -125,3 +125,8 @@ Le serveur Proxmox dispose maintenant de mon compte administrateur individuel `b
 Le compte possède les permissions `Administrator` nécessaires et l'accès SSH est sécurisé avec une clé publique ED25519. La connexion SSH a été testée avec succès sans utilisation du mot de passe.
 
 Cette configuration évite l'utilisation quotidienne du compte `root` et permet une administration plus sécurisée et traçable du serveur Proxmox.
+## Vérification complémentaire
+
+La commande `pveum role list` confirme la présence du rôle Administrator.
+La connexion SSH avec le compte personnel est fonctionnelle.
+La connexion Web avec ce compte reste à vérifier.
