@@ -23,21 +23,21 @@ Dans les commandes ci-dessous, utiliser `201` comme VMID.
 
 ```bash
 qm list
-qm config VMID
+qm config 201
 pvesm status
 ```
 
-2. Remplacer `VMID` et `scsi0` par les valeurs relevées. Déplacer uniquement le disque de ta VM, puis attendre la fin de la copie.
+2. Commande équivalente à la migration déjà effectuée dans l’interface Proxmox.
 
 ```bash
-qm move_disk VMID scsi0 nvme-storage
-qm config VMID
-pvesm list nvme-storage
+qm move_disk 201 scsi0 nvme-storage
+qm config 201
+pvesm list nvme-storage --vmid 201
 ```
 
 3. Vérifier que le disque actif pointe vers `nvme-storage` et que la VM démarre.
 
-**À relever** — configuration avant/après et état de démarrage de la VM.
+Le déplacement est confirmé dans la section ci-dessus. Les sorties de `qm config 201` et `pvesm list nvme-storage --vmid 201`, ainsi que le démarrage d’Ubuntu, restent à relever sur le serveur.
 
 ## Questions de réflexion
 
@@ -59,7 +59,7 @@ lvs -o lv_name,vg_name,lv_attr,data_percent,metadata_percent
 pvesm status
 ```
 
-Le stockage attendu est `nvme-storage` de type `lvmthin`. S’il manque, identifier le disque réservé au laboratoire et confirmer qu’il est libre avant d’appliquer la [procédure du cours](../README.md). Après la migration, comparer `qm config VMID` avant et après, puis démarrer la VM et vérifier SSH. Si le disque source apparaît encore sous `unusedN`, confirmer le fonctionnement du nouveau disque et la disponibilité d’une sauvegarde avant de demander la suppression de la copie source pour libérer `local-lvm`.
+Le stockage attendu est `nvme-storage` de type `lvmthin`. S’il manque, identifier le disque réservé au laboratoire et confirmer qu’il est libre avant d’appliquer la [procédure du cours](../README.md). Après la migration, comparer `qm config 201` avant et après, puis démarrer la VM et vérifier SSH. Si le disque source apparaît encore sous `unusedN`, confirmer le fonctionnement du nouveau disque et la disponibilité d’une sauvegarde avant de demander la suppression de la copie source pour libérer `local-lvm`.
 
 ## Captures
 
