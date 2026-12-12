@@ -9,16 +9,19 @@ Le script `inventaire.sh` enregistre le système, le nombre de processeurs logiq
 
 ## Exécution et validation
 
-L’inventaire est prévu pour la VM du groupe 2, joignable au labo sous `ubuntu@10.7.236.173`. Il utilise les commandes standard `uname`, `hostname`, `nproc`, `free`, `lsblk` et `ip`. Le script écrit d’abord dans un fichier temporaire, puis publie le rapport complet quand toutes les commandes ont réussi. Le nom du rapport peut être passé en argument.
+L’inventaire est prévu pour la VM **201 (Liza-VM)** du groupe 2. Le cours indique `ubuntu@10.7.236.173` comme cible SSH. La connexion reste à vérifier. Il utilise les commandes standard `uname`, `hostname`, `nproc`, `free`, `lsblk` et `ip`. Le script écrit d’abord dans un fichier temporaire, puis publie le rapport complet quand toutes les commandes ont réussi. Le nom du rapport peut être passé en argument.
+
+Depuis le dossier qui contient `inventaire.sh`, dans Ubuntu sur la VM 201, exécuter les commandes ci-dessous.
 
 ```bash
 bash -n inventaire.sh
 bash inventaire.sh inventaire-300151835.txt
 test -s inventaire-300151835.txt
 grep -c '^=== ' inventaire-300151835.txt
+cat inventaire-300151835.txt
 ```
 
-La dernière commande doit afficher `5`. Le rapport attendu contient les sections **Système**, **Processeurs logiques**, **Mémoire**, **Disques** et **Réseau**. L’exécution sur la VM et la capture de ses résultats restent à valider.
+La commande `grep -c` doit afficher `5`. `cat` affiche le rapport à joindre au devoir. Le rapport attendu contient les sections **Système**, **Processeurs logiques**, **Mémoire**, **Disques** et **Réseau**. L’exécution sur la VM et la capture de ses résultats restent à valider.
 
 ## Captures
 
