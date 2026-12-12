@@ -30,8 +30,14 @@ Le domaine PAM utilise le compte Linux créé sur le nœud Proxmox du groupe 2, 
 
 L’option `--allow-bad-names` permet de créer le nom avec la majuscule demandée. Pour un compte existant, employer la casse exacte de son nom dans les commandes Linux, PAM et SSH.
 
-## Captures
+## Vérifications à joindre
 
-Après le laboratoire, ajouter les preuves dans `images/` et adapter le nom dans ce lien exemple.
+Dans le shell de `server198`, vérifier le compte local, son entrée PAM et le rôle attribué.
 
-`![Résultat du laboratoire](images/verification.png)`
+```bash
+id B300151835
+pveum user list | grep -F B300151835@pam
+pveum acl list | grep -F B300151835@pam
+```
+
+Joindre une capture des résultats et une capture de la connexion avec le compte étudiant. Dans la session SSH, exécuter `whoami` et `hostname` pour identifier le compte et le serveur. Ces vérifications restent à effectuer sur le réseau du labo.
