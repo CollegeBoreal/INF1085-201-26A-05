@@ -117,3 +117,28 @@ La configuration a été vérifiée après la migration et la machine virtuelle 
 ## Vérification complémentaire
 
 La commande `qm list` confirme que la VM 102 Ahmed-Linux est en cours d'exécution (running), avec 4000 Mo de RAM et un disque de 32 Go.
+
+## Questions de réflexion
+
+### 1. Quelle est la différence entre un HDD, un SSD SATA et un NVMe ?
+Le HDD utilise des disques mécaniques. Le SSD SATA utilise de la mémoire flash. Un SSD NVMe utilise généralement le bus PCIe, offrant des performances supérieures.
+
+### 2. Quel est le rôle d'une partition ?
+Elle permet de diviser un disque en plusieurs espaces logiques indépendants.
+
+### 3. À quoi sert un système de fichiers ?
+Il permet d'organiser, de stocker et de retrouver les fichiers sur un support.
+
+### 4. Que signifient PV, VG et LV ?
+- PV : Physical Volume (volume physique).
+- VG : Volume Group (groupe de volumes).
+- LV : Logical Volume (volume logique).
+
+### 5. Pourquoi Proxmox utilise-t-il souvent LVM-Thin ?
+Pour allouer dynamiquement l'espace de stockage et faciliter les snapshots.
+
+### 6. Quelle commande affiche les stockages configurés dans Proxmox ?
+`pvesm status`
+
+### 7. Quel est l'avantage du NVMe pour les machines virtuelles ?
+Il offre des débits élevés et une faible latence, améliorant les performances des machines virtuelles.
