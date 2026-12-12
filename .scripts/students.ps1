@@ -78,7 +78,7 @@ $GROUPS = New-Groups -Items $STUDENTS -Size $GROUP_SIZE
 
 $SERVERS = @(
 "10.7.237.148|ubuntu|126"
-"10.7.236.162|ubuntu|0"
+"10.7.236.162|ahmed|102"
 "10.7.236.163|ubuntu|104"
 "10.7.236.164|trafalgar|111"
 "10.7.236.165|ouassim|125"

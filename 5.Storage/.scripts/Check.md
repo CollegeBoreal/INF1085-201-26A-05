@@ -1,4 +1,4 @@
-# Precision au 12-12-2026 12:21
+# Precision au 12-12-2026 12:43
 
 | Table des matieres | Description |
 |--------------------|-------------|
@@ -17,7 +17,7 @@
 | # | Boreal :id: | :link: PVE | VM :id: | :floppy_disk: NVMe |
 |---|-------------|------------|---------|--------------------|
 | 1 | [300141685](../300141685/README.md) :point_right: [<image src='https://avatars0.githubusercontent.com/u/157196575?s=460&v=4' width=20 height=20></image>](https://github.com/soulemaneBRY) | [10.7.236.197](https://10.7.236.197:8006) | 126 | :bullettrain_side: |
-| 2 | [300147065](../300147065/README.md) :point_right: [<image src='https://avatars0.githubusercontent.com/u/266599103?s=460&v=4' width=20 height=20></image>](https://github.com/Ahmedboreal) | [10.7.236.197](https://10.7.236.197:8006) | 0 | :x: |
+| 2 | [300147065](../300147065/README.md) :point_right: [<image src='https://avatars0.githubusercontent.com/u/266599103?s=460&v=4' width=20 height=20></image>](https://github.com/Ahmedboreal) | [10.7.236.197](https://10.7.236.197:8006) | 102 | :bullettrain_side: |
 | 3 | [300150411](../300150411/README.md) :point_right: [<image src='https://avatars0.githubusercontent.com/u/211593030?s=460&v=4' width=20 height=20></image>](https://github.com/brhnkess) | [10.7.236.197](https://10.7.236.197:8006) | 104 | :bullettrain_side: |
 | 4 | [300150477](../300150477/README.md) :point_right: [<image src='https://avatars0.githubusercontent.com/u/195692630?s=460&v=4' width=20 height=20></image>](https://github.com/Trafalgar-D-Low) | [10.7.236.197](https://10.7.236.197:8006) | 111 | :bullettrain_side: |
 | 5 | [300150564](../300150564/README.md) :point_right: [<image src='https://avatars0.githubusercontent.com/u/102555452?s=460&v=4' width=20 height=20></image>](https://github.com/wassimbnr) | [10.7.236.197](https://10.7.236.197:8006) | 125 | :bullettrain_side: |
@@ -49,4 +49,4 @@
 | 31 | [300157374](../300157374/README.md) :point_right: [<image src='https://avatars0.githubusercontent.com/u/255961683?s=460&v=4' width=20 height=20></image>](https://github.com/yanisna) | [10.7.236.200](https://10.7.236.200:8006) | 0 | :x: |
 | 32 | [300157416](../300157416/README.md) :point_right: [<image src='https://avatars0.githubusercontent.com/u/232939450?s=460&v=4' width=20 height=20></image>](https://github.com/lounisyounes) | [10.7.236.200](https://10.7.236.200:8006) | 106 | :bullettrain_side: |
 | 33 | [300157424](../300157424/README.md) :point_right: [<image src='https://avatars0.githubusercontent.com/u/258873685?s=460&v=4' width=20 height=20></image>](https://github.com/MA-JID-06) | [10.7.236.200](https://10.7.236.200:8006) | 105 | :bullettrain_side: |
-| :abacus: | \$\displaystyle\sum_{i=1}^{33} s_i\$ = 29 📈 87.88% |
+| :abacus: | \$\displaystyle\sum_{i=1}^{33} s_i\$ = 30 📈 90.91% |
