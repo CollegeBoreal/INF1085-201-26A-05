@@ -22,7 +22,7 @@ La console de la VM s’ouvre sur l’installateur Ubuntu. L’adresse `10.7.236
 1. Ouvrir Proxmox sur le serveur du groupe. Si la VM attribuée existe, ouvrir sa console. Si elle doit être créée, choisir **Create VM**.
 2. Pour une nouvelle VM, choisir un VMID libre et un nom, par exemple `linux-300151835`. Sélectionner l’ISO Linux, le CPU, la mémoire, le disque et le bridge selon les consignes du groupe.
 3. Démarrer la VM et ouvrir une session dans sa console. Installer Linux si la VM est neuve.
-4. Sur l’hôte, vérifier la VM avec `qm list`. Dans la VM, lancer les commandes suivantes.
+4. Sur l’hôte, vérifier la VM avec `qm status 201` et `qm config 201`. Dans la VM, lancer les commandes suivantes.
 
 ```bash
 hostnamectl
@@ -56,8 +56,12 @@ Depuis un poste qui a accès au réseau du collège, tester `ssh ubuntu@10.7.236
 
 Le [contrôle SSH du cours](../.scripts/Check.md) du 26 novembre signale une connexion impossible pour cette VM. Le port 22 est également resté inaccessible lors d’un test depuis l’environnement de travail à distance.
 
-## Captures
+## Preuves à joindre
 
-Après le laboratoire, ajouter les preuves dans `images/` et adapter le nom dans ce lien exemple.
+La capture Proxmox figure dans la section Configuration vérifiée. Après l’installation, joindre une capture de la console Ubuntu et enregistrer les résultats dans `verification-vm-201.txt`. Depuis la VM, lancer les commandes suivantes.
 
-`![Résultat du laboratoire](images/verification.png)`
+```bash
+{ hostnamectl; ip -br address; ip route; lsblk; systemctl is-active ssh; } | tee verification-vm-201.txt
+```
+
+Faire confirmer par le professeur que la connexion SSH avec sa clé publique fonctionne.
