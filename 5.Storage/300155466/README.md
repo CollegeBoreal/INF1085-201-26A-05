@@ -1,145 +1,142 @@
-# 💾 Labo 5 — Gestion du stockage sous Linux et Proxmox VE
+# 💾 5. Storage – Stockage sous Linux et Proxmox VE
 
-- **Numéro étudiant :** 300155466
-- **Cours :** INF1085 — Administration Linux
+## Informations personnelles
 
-## 1. Objectif du laboratoire
+- Étudiante : Hana Rekhila
+- Matricule : 300155466
+- Cours : INF1085-201-26A-05
+- Serveur : server46
+- Adresse IP : 10.7.236.199
+- Machine virtuelle : 108 (hana)
+- Proxmox VE : 9.2.2
 
-L'objectif de ce laboratoire est de comprendre la gestion du stockage sous Linux et Proxmox VE, d'identifier les disques et de déplacer une machine virtuelle vers un stockage NVMe.
+## 🎯 Objectif
 
-## 2. Les types de stockage
+Comprendre le stockage sous Linux, identifier les disques et les partitions, comprendre LVM-Thin et déplacer le disque d'une machine virtuelle vers un stockage NVMe.
 
-| Type | Description |
-|---|---|
-| HDD | Disque mécanique, moins rapide |
-| SSD SATA | Disque rapide sans pièces mécaniques |
-| SSD NVMe | Disque très rapide utilisant PCI Express |
+## 1. Identification des disques
 
-## 3. Identification des disques
+Connexion au serveur avec PowerShell et SSH :
 
-La commande suivante permet d'afficher les disques et les partitions du serveur.
+```bash
+ssh B300155466@10.7.236.199
+```
+
+Affichage des disques :
+
+```bash
+lsblk -d
+```
+
+Résultat :
+
+- sda : 273,4 Go
+- nvme0n1 : 953,9 Go
+
+<img src="images/01-disques.png" width="600">
+
+## 2. Vérification des partitions
+
+```bash
+lsblk -o NAME,SIZE,TYPE | grep -E 'disk$|part$'
+```
+
+Le disque NVMe possède déjà une partition nvme0n1p1 de 953,9 Go.
+
+<img src="images/02-partitions.png" width="600">
+
+## 3. Vérification du stockage LVM-Thin
 
 ```bash
 lsblk
 ```
 
-## 4. Gestion des volumes LVM
+Le stockage NVMe contient déjà :
 
-LVM permet de gérer les espaces de stockage sous Linux.
+- VG : nvme-vg
+- Thin Pool : data
+- Capacité du Thin Pool : 953,6 Go
 
-- PV : volume physique.
-- VG : groupe de volumes.
-- LV : volume logique.
+Le stockage étant déjà utilisé par plusieurs machines virtuelles, je n'ai pas recréé les partitions ni les volumes LVM.
 
-Les commandes de vérification sont :
+<img src="images/03-lvm.png" width="600">
+
+## 4. Vérification des stockages Proxmox
 
 ```bash
-sudo pvdisplay
-sudo vgdisplay
-sudo lvdisplay
+pvesm status
 ```
 
-## 5. Les stockages Proxmox
-
-La commande suivante permet de vérifier les stockages disponibles.
+J'ai également essayé :
 
 ```bash
 sudo pvesm status
 ```
 
-| Stockage | Utilisation |
-|---|---|
-| local | Images ISO et sauvegardes |
-| local-lvm | Disques des machines virtuelles |
-| nvme-storage | Stockage rapide des machines virtuelles |
+Mon compte ne possède pas les permissions administratives nécessaires pour exécuter cette commande.
 
-## 6. Configuration du stockage NVMe
+## 5. Identification de la machine virtuelle
 
-Les commandes étudiées pour créer un stockage NVMe sont :
+Dans Proxmox, j'ai sélectionné la VM 108 (hana), puis Hardware.
 
-```bash
-sudo fdisk /dev/nvme0n1
-sudo pvcreate /dev/nvme0n1p1
-sudo vgcreate nvme-vg /dev/nvme0n1p1
-sudo lvcreate -l 100%FREE -T nvme-vg/data
-```
+Configuration :
 
-Ajout du stockage dans Proxmox :
+- RAM : 2 Go
+- CPU : 2
+- Disque : scsi0
+- Taille : 32 Go
+- Stockage actuel : local-lvm
 
-```bash
-sudo pvesm add lvmthin nvme-storage --vgname nvme-vg --thinpool data --content images,rootdir
-```
+<img src="images/04-avant.png" width="600">
 
-Ces commandes sont à utiliser uniquement si le disque est disponible et non configuré.
+## 6. Migration vers le stockage NVMe
 
-## 7. Déplacement du disque de la VM
+Dans Hardware, j'ai sélectionné :
 
-Afficher les machines virtuelles :
+Hard Disk (scsi0) → Disk Action → Move Storage
+
+La commande prévue dans le laboratoire est :
 
 ```bash
-sudo qm list
+qm move_disk 108 scsi0 nvme-storage
 ```
 
-Vérifier la configuration de la VM :
+Cependant, le stockage de destination n'était pas accessible dans l'interface. La migration reste à effectuer après vérification des permissions.
+
+## 🧠 Questions de réflexion
+
+### 1. Quelle est la différence entre HDD, SSD SATA et NVMe ?
+
+Le HDD utilise des composants mécaniques. Le SSD SATA est plus rapide et le NVMe utilise PCI Express pour obtenir de meilleures performances.
+
+### 2. Quel est le rôle d'une partition ?
+
+Elle permet de diviser et d'organiser l'espace d'un disque.
+
+### 3. À quoi sert un système de fichiers ?
+
+Il permet d'organiser, de stocker et de retrouver les fichiers.
+
+### 4. Que signifient PV, VG et LV ?
+
+- PV : Physical Volume
+- VG : Volume Group
+- LV : Logical Volume
+
+### 5. Pourquoi Proxmox utilise-t-il LVM-Thin ?
+
+Il permet d'allouer dynamiquement l'espace de stockage selon les besoins des machines virtuelles.
+
+### 6. Quelle commande affiche les stockages Proxmox ?
 
 ```bash
-sudo qm config <VMID>
+pvesm status
 ```
 
-Déplacer son disque vers le stockage NVMe :
+### 7. Quel est l'avantage du NVMe pour les VM ?
 
-```bash
-sudo qm move_disk <VMID> scsi0 nvme-storage
-```
+Il améliore la vitesse de lecture et d'écriture des données.
 
-## 8. Vérification
+## ✅ Conclusion
 
-```bash
-sudo pvesm status
-sudo pvesm list nvme-storage
-sudo qm status <VMID>
-```
-
-Ces commandes permettent de vérifier le stockage et l'état de la machine virtuelle.
-
-## 9. Difficulté rencontrée
-
-La connexion SSH au serveur Proxmox a échoué avec le message « Connection timed out ».
-
-La validation pratique et les captures du serveur restent à compléter.
-
-## 10. Conclusion
-
-Ce laboratoire permet de comprendre les différents types de stockage, le fonctionnement de LVM et la migration des disques des machines virtuelles vers un stockage NVMe.
-## 11. Captures du laboratoire
-
-### Identification des disques
-
-La commande lsblk permet de visualiser les disques,
-les partitions et les volumes LVM du serveur.
-
-![Identification des disques](images/01-lsblk.png)
-
-### Configuration du stockage NVMe
-
-Le stockage nvme-storage est configuré avec LVM-Thin
-et apparaît comme actif dans Proxmox.
-
-![Stockage NVMe](images/02-storage.png)
-
-### Migration de la machine virtuelle
-
-La migration du disque de la VM 103 vers le stockage
-NVMe est terminée. La VM reste en fonctionnement.
-
-![Migration](images/03-migration.png)
-
-Les captures proviennent du laboratoire réalisé
-en groupe sur server46.
-
-## Conclusion
-
-Ce laboratoire m'a permis de comprendre la gestion
-du stockage sous Linux, les volumes LVM et le
-déplacement des disques des machines virtuelles
-vers un stockage NVMe.
+Ce laboratoire m'a permis de comprendre les disques, les partitions et le stockage LVM-Thin sous Proxmox. J'ai identifié le stockage actuel de ma machine virtuelle. La migration vers le NVMe reste à réaliser en raison du problème d'accès rencontré.
