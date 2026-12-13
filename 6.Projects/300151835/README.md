@@ -6,25 +6,37 @@
 
 Le script `inventaire.sh` enregistre le système, le nombre de processeurs logiques, la mémoire, les disques et les interfaces réseau. Il peut être exécuté avec un compte utilisateur ordinaire sur une VM Debian ou Ubuntu.
 
+## Tests sous Linux hors VM
 
-## Exécution et validation
+| Vérification | Résultat observé |
+|---|---|
+| `bash -n inventaire.sh` | Syntaxe valide (code 0) |
+| Exécution sans accès à `/sys/dev/block` | Arrêt à la commande `lsblk` (code 1) |
+| Même essai avec un rapport existant | Rapport initial conservé et fichier temporaire supprimé |
 
-L’inventaire est prévu pour la VM **201 (Liza-VM)** du groupe 2. Le cours indique `ubuntu@10.7.236.173` comme cible SSH. La connexion reste à vérifier. Il utilise les commandes standard `uname`, `hostname`, `nproc`, `free`, `lsblk` et `ip`. Le script écrit d’abord dans un fichier temporaire, puis publie le rapport complet quand toutes les commandes ont réussi. Le nom du rapport peut être passé en argument.
+## Exécution et validation sur la VM 201
 
-Depuis le dossier qui contient `inventaire.sh`, dans Ubuntu sur la VM 201, exécuter les commandes ci-dessous.
+L’inventaire est prévu pour la VM **201 (Liza-VM)** du groupe 2. Le cours indique `ubuntu@10.7.236.173` comme cible SSH. La connexion reste à vérifier. Le script utilise les commandes standard `uname`, `hostname`, `nproc`, `free`, `lsblk` et `ip`. Le script écrit d’abord dans un fichier temporaire, puis publie le rapport complet quand toutes les commandes ont réussi. Le nom du rapport peut être passé en argument.
+
+Dans PowerShell, depuis le dossier contenant [inventaire.sh](inventaire.sh), transférer le script puis ouvrir la session SSH.
+
+```powershell
+scp .\inventaire.sh ubuntu@10.7.236.173:inventaire.sh
+ssh ubuntu@10.7.236.173
+```
+
+Dans Ubuntu, vérifier le nom de la machine avec `hostname`, puis lancer les contrôles suivants. Chaque étape dépend du succès de la précédente.
 
 ```bash
-bash -n inventaire.sh
-bash inventaire.sh inventaire-300151835.txt
-test -s inventaire-300151835.txt
-grep -c '^=== ' inventaire-300151835.txt
+bash -n inventaire.sh &&
+bash inventaire.sh inventaire-300151835.txt &&
+test -s inventaire-300151835.txt &&
+test "$(grep -c '^=== ' inventaire-300151835.txt)" -eq 5 &&
 cat inventaire-300151835.txt
 ```
 
-La commande `grep -c` doit afficher `5`. `cat` affiche le rapport à joindre au devoir. Le rapport attendu contient les sections **Système**, **Processeurs logiques**, **Mémoire**, **Disques** et **Réseau**. L’exécution sur la VM et la capture de ses résultats restent à valider.
+La commande `grep -c` doit renvoyer `5`. `cat` affiche le rapport à joindre au devoir. Le rapport attendu contient les sections **Système**, **Processeurs logiques**, **Mémoire**, **Disques** et **Réseau**. L’exécution sur la VM et la capture de ses résultats restent à valider.
 
-## Captures
+## Preuves à joindre
 
-Après le laboratoire, ajouter les preuves dans `images/` et adapter le nom dans ce lien exemple.
-
-`![Résultat du laboratoire](images/verification.png)`
+Joindre le rapport `inventaire-300151835.txt` et une capture du terminal montrant le nom de la machine et les cinq sections.
