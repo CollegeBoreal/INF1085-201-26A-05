@@ -1,0 +1,27 @@
+Inventaire Linux — 300151835
+2026-12-13T21:38:23+00:00
+
+=== Système ===
+Linux 6.8.0-155-generic x86_64
+ubuntu-300151835
+
+=== Processeurs logiques ===
+1
+
+=== Mémoire ===
+               total        used        free      shared  buff/cache   available
+Mem:           1,9Gi       316Mi       1,5Gi       1,1Mi       304Mi       1,6Gi
+Swap:          2,0Gi          0B       2,0Gi
+
+=== Disques ===
+NAME                      SIZE TYPE MOUNTPOINT
+sda                        25G disk
+├─sda1                      1M part
+├─sda2                      2G part /boot
+└─sda3                     23G part
+  └─ubuntu--vg-ubuntu--lv 11,5G lvm  /
+sr0                      1024M rom
+
+=== Réseau ===
+lo               UNKNOWN        127.0.0.1/8 ::1/128
+enp0s3           UP             10.0.2.15/24 metric 100 fd17:625c:f037:2:a00:27ff:fe6b:c3d7/64 fe80::a00:27ff:fe6b:c3d7/64
