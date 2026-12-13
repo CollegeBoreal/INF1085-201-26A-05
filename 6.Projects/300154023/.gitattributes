@@ -1,0 +1,4 @@
+# Scripts et fichiers de config exécutés sous Linux : toujours en LF
+* text=auto eol=lf
+*.png binary
+*.jpg binary

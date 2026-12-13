@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sentinelle 175 — état de la VM</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="entete">
+    <div class="marque">
+      <img src="favicon.svg" alt="" width="36" height="36">
+      <div>
+        <h1>Sentinelle 175</h1>
+        <p class="sous-titre"><span id="hote">—</span> · <span id="adresse">—</span></p>
+      </div>
+    </div>
+    <div class="entete-droite">
+      <span id="etat-global" class="pastille" data-etat="inconnu"><span class="icone" aria-hidden="true">…</span><span class="libelle">Chargement</span></span>
+      <span id="fraicheur" class="fraicheur">—</span>
+    </div>
+  </header>
+
+  <div id="alerte" class="alerte" role="alert" hidden></div>
+
+  <main>
+    <section class="tuiles" aria-label="Indicateurs principaux">
+      <article class="tuile">
+        <h2>Disponibilité</h2>
+        <p class="valeur" id="t-uptime">—</p>
+        <p class="detail" id="t-uptime-detail">depuis le dernier démarrage</p>
+      </article>
+      <article class="tuile">
+        <h2>Charge CPU (1 min)</h2>
+        <p class="valeur" id="t-charge">—</p>
+        <p class="detail" id="t-charge-detail">—</p>
+      </article>
+      <article class="tuile">
+        <h2>Mémoire utilisée</h2>
+        <p class="valeur" id="t-memoire">—</p>
+        <p class="detail" id="t-memoire-detail">—</p>
+      </article>
+      <article class="tuile">
+        <h2>Disque système /</h2>
+        <p class="valeur" id="t-disque">—</p>
+        <p class="detail" id="t-disque-detail">—</p>
+      </article>
+    </section>
+
+    <section class="carte large">
+      <h2>Dernière heure</h2>
+      <div class="graphes">
+        <figure>
+          <figcaption>Charge CPU sur 1 minute</figcaption>
+          <div class="graphe" id="g-charge"></div>
+        </figure>
+        <figure>
+          <figcaption>Mémoire utilisée (%)</figcaption>
+          <div class="graphe" id="g-memoire"></div>
+        </figure>
+      </div>
+      <details class="donnees">
+        <summary>Voir les données en tableau</summary>
+        <div class="defilement">
+          <table>
+            <thead><tr><th>Heure</th><th class="num">Charge 1 min</th><th class="num">Mémoire %</th></tr></thead>
+            <tbody id="tab-historique"></tbody>
+          </table>
+        </div>
+      </details>
+    </section>
+
+    <section class="carte">
+      <h2>Services</h2>
+      <ul class="liste-services" id="services"></ul>
+    </section>
+
+    <section class="carte">
+      <h2>Stockage</h2>
+      <ul class="liste-disques" id="disques"></ul>
+    </section>
+
+    <section class="carte">
+      <h2>Sécurité</h2>
+      <dl class="paires" id="securite"></dl>
+      <h3>Règles du pare-feu</h3>
+      <table class="regles">
+        <thead><tr><th>Port</th><th>Action</th><th>Source</th><th>Rôle</th></tr></thead>
+        <tbody id="regles"></tbody>
+      </table>
+    </section>
+
+    <section class="carte">
+      <h2>Sauvegardes</h2>
+      <dl class="paires" id="sauvegardes"></dl>
+    </section>
+
+    <section class="carte">
+      <h2>Système</h2>
+      <dl class="paires" id="systeme"></dl>
+    </section>
+  </main>
+
+  <footer class="pied">
+    INF1085 Administration Linux · Collège Boréal · 300154023 ·
+    données relevées chaque minute par <code>sentinelle-collecte.timer</code>
+  </footer>
+
+  <div id="infobulle" class="infobulle" role="status" hidden></div>
+  <script src="app.js"></script>
+</body>
+</html>

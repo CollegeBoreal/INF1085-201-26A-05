@@ -1,0 +1,11 @@
+[Unit]
+Description=Sentinelle 175 - sauvegarde de la configuration critique
+Documentation=https://github.com/CollegeBoreal/INF1085-201-26A-05/tree/main/6.Projects/300154023
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/sentinelle-sauvegarde
+Nice=15
+IOSchedulingClass=idle
+PrivateTmp=yes
+NoNewPrivileges=yes

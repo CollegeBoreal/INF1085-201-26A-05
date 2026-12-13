@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" width="960" height="520" font-family="Segoe UI, Ubuntu, Helvetica, Arial, sans-serif">
+  <title>Architecture de Sentinelle 175</title>
+  <defs>
+    <marker id="fleche" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 10 5 0 10z" fill="#4a4a4a"/>
+    </marker>
+    <marker id="fleche-rouge" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 10 5 0 10z" fill="#dc3c3d"/>
+    </marker>
+  </defs>
+
+  <rect width="960" height="520" fill="#ffffff"/>
+
+  <!-- Clients -->
+  <g font-size="13" fill="#191919">
+    <rect x="16" y="62" width="180" height="66" rx="8" fill="#eef5fd" stroke="#257de0"/>
+    <text x="106" y="90" text-anchor="middle" font-weight="600">Navigateur</text>
+    <text x="106" y="110" text-anchor="middle" fill="#666">http://10.7.236.175/</text>
+
+    <rect x="16" y="328" width="180" height="66" rx="8" fill="#eef5fd" stroke="#257de0"/>
+    <text x="106" y="356" text-anchor="middle" font-weight="600">Client SSH</text>
+    <text x="106" y="376" text-anchor="middle" fill="#666">ubuntu@10.7.236.175</text>
+  </g>
+
+  <!-- VM -->
+  <rect x="226" y="16" width="718" height="488" rx="12" fill="#fafafa" stroke="#9c9c9c" stroke-dasharray="6 4"/>
+  <text x="246" y="40" font-size="14" font-weight="700" fill="#191919">VM 175 · Ubuntu Server 24.04 · Proxmox server198 (groupe 2)</text>
+
+  <!-- Pare-feu -->
+  <rect x="244" y="56" width="40" height="430" rx="6" fill="#fdecec" stroke="#dc3c3d"/>
+  <text x="264" y="271" font-size="13" font-weight="700" fill="#b42c2d" text-anchor="middle" transform="rotate(-90 264 271)">UFW : entrant refusé sauf 22/tcp et 80/tcp</text>
+
+  <g font-size="13" fill="#191919">
+    <!-- Nginx -->
+    <rect x="320" y="62" width="220" height="66" rx="8" fill="#fff" stroke="#4a4a4a"/>
+    <text x="430" y="90" text-anchor="middle" font-weight="600">Nginx :80</text>
+    <text x="430" y="110" text-anchor="middle" fill="#666">en-têtes de sécurité, CSP</text>
+
+    <!-- Site -->
+    <rect x="320" y="170" width="220" height="96" rx="8" fill="#fff" stroke="#4a4a4a"/>
+    <text x="430" y="196" text-anchor="middle" font-weight="600">/var/www/sentinelle</text>
+    <text x="430" y="218" text-anchor="middle" fill="#666">index.html · style.css · app.js</text>
+    <text x="430" y="240" text-anchor="middle" fill="#257de0" font-weight="600">status.json</text>
+    <text x="430" y="258" text-anchor="middle" fill="#666" font-size="11">(relu par la page toutes les 15 s)</text>
+
+    <!-- Timer collecte -->
+    <rect x="610" y="62" width="310" height="66" rx="8" fill="#fff" stroke="#4a4a4a"/>
+    <text x="765" y="90" text-anchor="middle" font-weight="600">sentinelle-collecte.timer</text>
+    <text x="765" y="110" text-anchor="middle" fill="#666">systemd · toutes les minutes</text>
+
+    <!-- Collecteur -->
+    <rect x="610" y="170" width="310" height="96" rx="8" fill="#fff" stroke="#4a4a4a"/>
+    <text x="765" y="196" text-anchor="middle" font-weight="600">sentinelle-collecte  (Bash + jq)</text>
+    <text x="765" y="218" text-anchor="middle" fill="#666">lit /proc, df, ip, systemctl,</text>
+    <text x="765" y="238" text-anchor="middle" fill="#666">ufw, fail2ban-client, journalctl</text>
+    <text x="765" y="256" text-anchor="middle" fill="#666" font-size="11">+ historique d'une heure (/var/lib/sentinelle)</text>
+
+    <!-- sshd -->
+    <rect x="320" y="328" width="220" height="66" rx="8" fill="#fff" stroke="#4a4a4a"/>
+    <text x="430" y="356" text-anchor="middle" font-weight="600">sshd :22</text>
+    <text x="430" y="376" text-anchor="middle" fill="#666">connexion par clé</text>
+
+    <!-- Fail2ban -->
+    <rect x="610" y="310" width="310" height="66" rx="8" fill="#fff" stroke="#dc3c3d"/>
+    <text x="765" y="338" text-anchor="middle" font-weight="600">Fail2ban · prison sshd</text>
+    <text x="765" y="358" text-anchor="middle" fill="#666">5 échecs en 10 min → banni 15 min</text>
+
+    <!-- Sauvegarde -->
+    <rect x="610" y="404" width="310" height="82" rx="8" fill="#fff" stroke="#0a8a1f"/>
+    <text x="765" y="430" text-anchor="middle" font-weight="600">sentinelle-sauvegarde.timer · 02:30</text>
+    <text x="765" y="450" text-anchor="middle" fill="#666">/etc/netplan, ssh, nginx, ufw, clés…</text>
+    <text x="765" y="470" text-anchor="middle" fill="#666">→ /var/backups/sentinelle (7 archives + SHA-256)</text>
+  </g>
+
+  <!-- Flèches -->
+  <g stroke="#4a4a4a" stroke-width="2" fill="none" marker-end="url(#fleche)">
+    <path d="M196 95 H318"/>
+    <path d="M430 128 V168"/>
+    <path d="M765 128 V168"/>
+    <path d="M610 240 H542"/>
+    <path d="M196 361 H318"/>
+    <path d="M540 350 H608"/>
+  </g>
+  <path d="M610 368 H570 V492 H286" stroke="#dc3c3d" stroke-width="2" fill="none" marker-end="url(#fleche-rouge)"/>
+
+  <g font-size="11" fill="#4a4a4a">
+    <text x="206" y="88">HTTP</text>
+    <text x="206" y="354">SSH</text>
+    <text x="438" y="152">sert</text>
+    <text x="773" y="152">déclenche</text>
+    <text x="548" y="232">écrit</text>
+    <text x="546" y="343">journal</text>
+    <text x="406" y="487" fill="#b42c2d">ajoute une règle REJECT</text>
+  </g>
+</svg>

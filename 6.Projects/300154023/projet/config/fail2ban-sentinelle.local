@@ -1,0 +1,13 @@
+# Sentinelle 175 - protection SSH contre la force brute
+# 5 échecs en 10 minutes  =>  adresse bannie 15 minutes (via UFW)
+[DEFAULT]
+bantime   = 15m
+findtime  = 10m
+maxretry  = 5
+backend   = systemd
+banaction = ufw
+ignoreip  = 127.0.0.1/8 ::1
+
+[sshd]
+enabled = true
+port    = ssh

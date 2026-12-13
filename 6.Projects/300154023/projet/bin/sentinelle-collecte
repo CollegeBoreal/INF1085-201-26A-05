@@ -1,0 +1,184 @@
+#!/usr/bin/env bash
+# ==================================================================
+#  sentinelle-collecte  —  Sentinelle 175
+#  Relève l'état de la VM (système, ressources, services, sécurité,
+#  sauvegardes) et l'écrit en JSON pour le tableau de bord web.
+#  Lancé chaque minute par sentinelle-collecte.timer (en root).
+# ==================================================================
+set -euo pipefail
+export LC_ALL=C
+
+SORTIE="${SENTINELLE_SORTIE:-/var/www/sentinelle/status.json}"
+ETAT="${SENTINELLE_ETAT:-/var/lib/sentinelle}"
+SAUVEGARDES="${SENTINELLE_SAUVEGARDES:-/var/backups/sentinelle}"
+POINTS_MAX=60                       # 60 relevés = 1 heure d'historique
+
+mkdir -p "$ETAT" "$(dirname "$SORTIE")"
+
+# Un nombre entier, sinon la valeur JSON null
+nombre_ou_null() { [[ "${1:-}" =~ ^[0-9]+$ ]] && echo "$1" || echo null; }
+
+# ------------------------------------------------------------------
+# 1. Identité du système
+# ------------------------------------------------------------------
+maintenant=$(date -Iseconds)
+nom=$(hostname)
+os=$(. /etc/os-release && echo "$PRETTY_NAME")
+noyau=$(uname -r)
+cpu_modele=$(awk -F': ' '/^model name/ {print $2; exit}' /proc/cpuinfo)
+coeurs=$(nproc)
+uptime_s=$(cut -d. -f1 /proc/uptime)
+passerelle=$(ip -4 route show default 2>/dev/null | awk '{print $3; exit}')
+ips=$(ip -4 -o addr show scope global 2>/dev/null \
+      | awk '{print $2 "\t" $4}' \
+      | jq -R -s -c 'split("\n") | map(select(length > 0) | split("\t")
+                     | {interface: .[0], adresse: .[1]})')
+
+# ------------------------------------------------------------------
+# 2. Ressources : charge CPU, mémoire, disques
+# ------------------------------------------------------------------
+read -r charge1 charge5 charge15 _ < /proc/loadavg
+
+meminfo() { awk -v cle="$1:" '$1 == cle {printf "%.0f", $2 * 1024}' /proc/meminfo; }
+mem_total=$(meminfo MemTotal)
+mem_dispo=$(meminfo MemAvailable)
+swap_total=$(meminfo SwapTotal)
+swap_libre=$(meminfo SwapFree)
+mem_pct=$(awk -v t="$mem_total" -v d="$mem_dispo" 'BEGIN {printf "%.1f", (t - d) * 100 / t}')
+
+disques=$(df -P -B1 -x tmpfs -x devtmpfs -x squashfs -x overlay -x efivarfs 2>/dev/null \
+          | awk 'NR > 1 {print $6 "\t" $1 "\t" $2 "\t" $3 "\t" $4}' \
+          | jq -R -s -c 'split("\n") | map(select(length > 0) | split("\t")
+                         | {point: .[0], peripherique: .[1], taille: (.[2] | tonumber),
+                            utilise: (.[3] | tonumber), libre: (.[4] | tonumber)})')
+
+# ------------------------------------------------------------------
+# 3. Services surveillés
+# ------------------------------------------------------------------
+etat_unite() { systemctl is-active "$1" 2>/dev/null || true; }
+
+etat_ssh=$(etat_unite ssh.service)
+# Ubuntu 24.04 : sshd peut être démarré à la demande par ssh.socket
+if [[ "$etat_ssh" != "active" && "$(etat_unite ssh.socket)" == "active" ]]; then
+    etat_ssh="active"
+fi
+
+services=$(jq -n -c \
+    --arg nginx "$(etat_unite nginx)" \
+    --arg ssh   "$etat_ssh" \
+    --arg ufw   "$(etat_unite ufw)" \
+    --arg f2b   "$(etat_unite fail2ban)" \
+    --arg uu    "$(etat_unite unattended-upgrades)" \
+    --arg col   "$(etat_unite sentinelle-collecte.timer)" \
+    --arg sav   "$(etat_unite sentinelle-sauvegarde.timer)" \
+    '[
+      {nom: "nginx",                       role: "Serveur web",               etat: $nginx},
+      {nom: "ssh",                         role: "Administration à distance", etat: $ssh},
+      {nom: "ufw",                         role: "Pare-feu",                  etat: $ufw},
+      {nom: "fail2ban",                    role: "Protection force brute",    etat: $f2b},
+      {nom: "unattended-upgrades",         role: "Mises à jour de sécurité",  etat: $uu},
+      {nom: "sentinelle-collecte.timer",   role: "Relevé chaque minute",      etat: $col},
+      {nom: "sentinelle-sauvegarde.timer", role: "Sauvegarde quotidienne",    etat: $sav}
+    ]')
+
+# ------------------------------------------------------------------
+# 4. Sécurité : pare-feu, Fail2ban, SSH, comptes, mises à jour
+# ------------------------------------------------------------------
+ufw_txt=$(ufw status 2>/dev/null || true)
+if grep -q '^Status: active' <<<"$ufw_txt"; then ufw_actif=true; else ufw_actif=false; fi
+ufw_regles=$(awk '/^--/ {f = 1; next} f && NF' <<<"$ufw_txt" | grep -v '(v6)' \
+             | sed -E 's/ {2,}/\t/g' \
+             | jq -R -s -c 'split("\n") | map(select(length > 0) | split("\t")
+                            | {port: .[0], action: .[1], source: (.[2] // "Anywhere"),
+                               role: ((.[3] // "") | sub("^# ?"; ""))})')
+
+f2b_txt=$(fail2ban-client status sshd 2>/dev/null || true)
+f2b_val() { awk -F':[[:space:]]*' -v cle="$1" 'index($0, cle) {print $2; exit}' <<<"$f2b_txt"; }
+f2b_bannis=$(nombre_ou_null "$(f2b_val 'Currently banned')")
+f2b_echecs=$(nombre_ou_null "$(f2b_val 'Total failed')")
+f2b_total=$(nombre_ou_null "$(f2b_val 'Total banned')")
+
+ssh_echecs=$(journalctl -q --no-pager -t sshd -t sshd-session --since "-24h" 2>/dev/null \
+             | grep -cE 'Failed (password|publickey)|Invalid user' || true)
+ssh_echecs=$(nombre_ou_null "$ssh_echecs")
+
+admins=$(getent group sudo | cut -d: -f4 | jq -R -c 'split(",") | map(select(length > 0))')
+sessions=$(who | wc -l)
+
+maj_total=null; maj_secu=null
+if [[ -x /usr/lib/update-notifier/apt-check ]]; then
+    maj=$(/usr/lib/update-notifier/apt-check 2>&1 >/dev/null || true)   # format « total;sécurité »
+    maj_total=$(nombre_ou_null "${maj%%;*}")
+    maj_secu=$(nombre_ou_null "${maj##*;}")
+fi
+if [[ -f /var/run/reboot-required ]]; then redemarrage=true; else redemarrage=false; fi
+
+# ------------------------------------------------------------------
+# 5. Sauvegardes
+# ------------------------------------------------------------------
+sav_nb=0; sav_derniere=""; sav_date=""; sav_taille=null; sav_total=0
+if [[ -d "$SAUVEGARDES" ]]; then
+    mapfile -t archives < <(ls -1t "$SAUVEGARDES"/sentinelle-*.tar.gz 2>/dev/null || true)
+    sav_nb=${#archives[@]}
+    if (( sav_nb > 0 )); then
+        sav_derniere=$(basename "${archives[0]}")
+        sav_date=$(date -d "@$(stat -c %Y "${archives[0]}")" -Iseconds)
+        sav_taille=$(stat -c %s "${archives[0]}")
+        sav_total=$(du -cb "${archives[@]}" | awk 'END {print $1}')
+    fi
+fi
+sav_prochaine=$(systemctl show sentinelle-sauvegarde.timer -p NextElapseUSecRealtime --value 2>/dev/null || true)
+
+# ------------------------------------------------------------------
+# 6. Historique (1 heure) pour la courbe de charge et de mémoire
+# ------------------------------------------------------------------
+HIST="$ETAT/historique.json"
+if ! jq -e 'type == "array"' "$HIST" >/dev/null 2>&1; then echo '[]' > "$HIST"; fi
+jq -c --arg t "$maintenant" --argjson c "$charge1" --argjson m "$mem_pct" --argjson max "$POINTS_MAX" \
+   '. + [{t: $t, charge: $c, memoire: $m}] | .[-$max:]' "$HIST" > "$HIST.tmp"
+mv "$HIST.tmp" "$HIST"
+
+# ------------------------------------------------------------------
+# 7. Assemblage du JSON (écriture atomique : fichier temporaire + mv)
+# ------------------------------------------------------------------
+tmp=$(mktemp "$SORTIE.XXXXXX")
+trap 'rm -f "$tmp"' EXIT
+
+jq -n \
+  --arg maintenant "$maintenant" --arg nom "$nom" --arg os "$os" --arg noyau "$noyau" \
+  --arg cpu "$cpu_modele" --argjson coeurs "$coeurs" --argjson uptime "$uptime_s" \
+  --arg passerelle "$passerelle" --argjson ips "$ips" \
+  --argjson c1 "$charge1" --argjson c5 "$charge5" --argjson c15 "$charge15" \
+  --argjson mt "$mem_total" --argjson md "$mem_dispo" --argjson st "$swap_total" --argjson sl "$swap_libre" \
+  --argjson disques "$disques" --argjson services "$services" \
+  --argjson ufw_actif "$ufw_actif" --argjson ufw_regles "$ufw_regles" \
+  --argjson f2b_bannis "$f2b_bannis" --argjson f2b_echecs "$f2b_echecs" --argjson f2b_total "$f2b_total" \
+  --argjson ssh_echecs "$ssh_echecs" --argjson admins "$admins" --argjson sessions "$sessions" \
+  --argjson maj_total "$maj_total" --argjson maj_secu "$maj_secu" --argjson redemarrage "$redemarrage" \
+  --argjson sav_nb "$sav_nb" --arg sav_derniere "$sav_derniere" --arg sav_date "$sav_date" \
+  --argjson sav_taille "$sav_taille" --argjson sav_total "$sav_total" --arg sav_prochaine "$sav_prochaine" \
+  --slurpfile historique "$HIST" \
+  '{
+    genere_le: $maintenant,
+    systeme: {nom: $nom, os: $os, noyau: $noyau, cpu: $cpu, coeurs: $coeurs,
+              uptime_s: $uptime, passerelle: $passerelle, adresses: $ips},
+    charge: {"1min": $c1, "5min": $c5, "15min": $c15},
+    memoire: {total: $mt, disponible: $md, swap_total: $st, swap_libre: $sl},
+    disques: $disques,
+    services: $services,
+    securite: {
+      pare_feu: {actif: $ufw_actif, regles: $ufw_regles},
+      fail2ban: {bannis: $f2b_bannis, echecs_total: $f2b_echecs, bannis_total: $f2b_total},
+      ssh_echecs_24h: $ssh_echecs,
+      administrateurs: $admins,
+      sessions_ouvertes: $sessions,
+      mises_a_jour: {total: $maj_total, securite: $maj_secu, redemarrage_requis: $redemarrage}
+    },
+    sauvegardes: {nombre: $sav_nb, derniere: $sav_derniere, date: $sav_date,
+                  taille: $sav_taille, total: $sav_total, prochaine: $sav_prochaine},
+    historique: $historique[0]
+  }' > "$tmp"
+
+chmod 644 "$tmp"
+mv "$tmp" "$SORTIE"
+trap - EXIT

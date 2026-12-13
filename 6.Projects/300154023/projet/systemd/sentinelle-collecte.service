@@ -1,0 +1,11 @@
+[Unit]
+Description=Sentinelle 175 - releve de l'etat de la VM (JSON du tableau de bord)
+Documentation=https://github.com/CollegeBoreal/INF1085-201-26A-05/tree/main/6.Projects/300154023
+After=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/sentinelle-collecte
+Nice=10
+PrivateTmp=yes
+NoNewPrivileges=yes

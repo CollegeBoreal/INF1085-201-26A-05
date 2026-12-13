@@ -1,0 +1,58 @@
+#!/usr/bin/env bash
+# ==================================================================
+#  sentinelle-sauvegarde  —  Sentinelle 175
+#  Archive la configuration critique de la VM (réseau, SSH, web,
+#  pare-feu, Fail2ban, clés autorisées) dans /var/backups/sentinelle,
+#  calcule une empreinte SHA-256 et ne garde que les 7 plus récentes.
+#  Lancé chaque nuit par sentinelle-sauvegarde.timer (en root).
+# ==================================================================
+set -euo pipefail
+shopt -s nullglob
+export LC_ALL=C
+
+DEST="${SENTINELLE_SAUVEGARDES:-/var/backups/sentinelle}"
+GARDER="${SENTINELLE_GARDER:-7}"
+
+# Ce qu'on sauvegarde (chemins absolus ; ceux qui n'existent pas sont ignorés)
+A_SAUVEGARDER=(
+    /etc/netplan                    # IP fixe et passerelle (3.VMs)
+    /etc/ssh/sshd_config
+    /etc/ssh/sshd_config.d
+    /etc/sudoers.d                  # droits administrateur (4.Root)
+    /etc/nginx
+    /etc/ufw
+    /etc/fail2ban/jail.d
+    /etc/systemd/system/sentinelle-collecte.service
+    /etc/systemd/system/sentinelle-collecte.timer
+    /etc/systemd/system/sentinelle-sauvegarde.service
+    /etc/systemd/system/sentinelle-sauvegarde.timer
+    /var/www/sentinelle
+    /home/*/.ssh/authorized_keys    # clés SSH (dont celle du professeur)
+)
+
+install -d -m 700 "$DEST"
+
+presents=()
+for chemin in "${A_SAUVEGARDER[@]}"; do
+    [[ -e "$chemin" ]] && presents+=("${chemin#/}")   # relatif à / pour tar -C /
+done
+
+archive="$DEST/sentinelle-$(hostname)-$(date +%Y%m%d-%H%M%S).tar.gz"
+tar --create --gzip --file "$archive" --directory / \
+    --exclude='var/www/sentinelle/status.json*' "${presents[@]}"
+chmod 600 "$archive"
+
+# Empreinte pour vérifier l'intégrité : sha256sum -c <archive>.sha256
+( cd "$DEST" && sha256sum "$(basename "$archive")" > "$(basename "$archive").sha256" )
+chmod 600 "$archive.sha256"
+
+# Rotation : on garde les $GARDER archives les plus récentes
+mapfile -t anciennes < <(ls -1t "$DEST"/sentinelle-*.tar.gz | tail -n +"$((GARDER + 1))")
+for vieille in "${anciennes[@]}"; do
+    rm -f -- "$vieille" "$vieille.sha256"
+done
+
+taille=$(du -h "$archive" | cut -f1)
+message="Sauvegarde OK : $(basename "$archive") ($taille, ${#presents[@]} éléments, ${#anciennes[@]} ancienne(s) supprimée(s))"
+logger -t sentinelle "$message"
+echo "$message"

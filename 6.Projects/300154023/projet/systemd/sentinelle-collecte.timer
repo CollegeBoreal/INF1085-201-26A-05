@@ -1,0 +1,11 @@
+[Unit]
+Description=Sentinelle 175 - releve chaque minute
+
+[Timer]
+OnBootSec=30s
+OnUnitActiveSec=1min
+AccuracySec=5s
+Unit=sentinelle-collecte.service
+
+[Install]
+WantedBy=timers.target
