@@ -1,4 +1,4 @@
-# 🖥️ Création d'une VM Ubuntu Server sur Proxmox VE
+﻿# 🖥️ Création d'une VM Ubuntu Server sur Proxmox VE
 
 **Étudiant :** Ahmed-Islam Belkacemi  
 **Numéro étudiant :** 300147065  
@@ -146,7 +146,7 @@ Hostname    : ahmed-server
 
 ---
 
-## 🌐 Vérification récente de la VM
+## 🌐 Vérification avant correction réseau
 
 La VM est toujours fonctionnelle sous **Ubuntu Server 24.04.5 LTS**.
 
@@ -166,7 +166,7 @@ ahmed-server
 ahmed
 ```
 
-L'adresse IPv4 actuelle de l'interface `ens18` est donc :
+L'ancienne adresse IPv4 de l'interface `ens18` est donc :
 
 ```text
 10.7.236.173
@@ -182,7 +182,7 @@ ssh ahmed@10.7.236.173
 
 ---
 
-## 📋 Configuration finale
+## 📋 Configuration avant correction
 
 | Composant | Configuration |
 |---|---|
@@ -192,7 +192,7 @@ ssh ahmed@10.7.236.173
 | **Utilisateur** | ahmed |
 | **Hostname** | ahmed-server |
 | **Interface réseau** | ens18 |
-| **Adresse IP vérifiée récemment** | 10.7.236.173 |
+| **Ancienne adresse IP** | 10.7.236.173 |
 | **Attribution IP** | DHCP |
 | **SSH** | Fonctionnel |
 | **Port SSH** | 22 |
@@ -209,3 +209,53 @@ Le réseau de la VM fonctionne et une adresse IPv4 est attribuée automatiquemen
 Le serveur OpenSSH a été installé afin de permettre l'administration distante de la machine. La clé SSH fournie par le professeur a également été ajoutée et vérifiée.
 
 Enfin, une connexion SSH depuis Windows PowerShell vers la VM a été réalisée avec succès, confirmant le bon fonctionnement de l'environnement Ubuntu Server.
+
+---
+
+## Correction réseau de la VM 102
+
+**Ahmed-Islam Belkacemi — 300147065 | INF1085**
+
+## Mise à jour du 13 décembre 2026
+Corrections réalisées avec l’aide de Ouassim Ahmed Benamira.
+
+## Diagnostic
+La VM Ahmed-Linux utilisait DHCP et recevait 10.7.236.163, au lieu de l’adresse assignée 10.7.236.162. Le ping et SSH vers .162 échouaient.
+
+![Diagnostic initial](images/01-diagnostic.png)
+![Configuration DHCP](images/02-dhcp.png)
+
+## Correction
+Le fichier `/etc/netplan/50-cloud-init.yaml` a été sauvegardé dans `/root/50-cloud-init.yaml.bak`. Une adresse temporaire a permis de reprendre la connexion SSH, puis Netplan a été configuré ainsi :
+
+```yaml
+network:
+  version: 2
+  ethernets:
+    ens18:
+      dhcp4: false
+      addresses:
+        - 10.7.236.162/23
+      routes:
+        - to: default
+          via: 10.7.237.1
+      nameservers:
+        addresses:
+          - 8.8.8.8
+```
+
+```bash
+sudo netplan generate
+sudo netplan try --timeout 120
+ip -br a
+ip route
+ping -c 3 10.7.237.1
+systemctl is-active ssh
+ssh-keygen -lf ~/.ssh/authorized_keys
+```
+
+## Résultat
+Adresse .162 seule sur ens18, route statique, passerelle accessible (0 % de perte), SSH actif et clé du professeur présente. La connexion réelle du professeur et la persistance après redémarrage restent à tester.
+
+![Validation réseau](images/03-validation.png)
+

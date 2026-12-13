@@ -1,4 +1,4 @@
-# Migration d'une VM vers le stockage NVMe
+﻿# Migration d'une VM vers le stockage NVMe
 
 **Étudiant :** Ahmed-Islam Belkacemi  
 **Numéro étudiant :** 300147065  
@@ -95,7 +95,7 @@ nvme-storage:vm-102-disk-0
 
 ![Vérification NVMe](images/05-verification-nvme-storage.png)
 
-## Résultat final
+## Résultat initial de la migration
 
 | Élément | Résultat |
 |---|---|
@@ -109,7 +109,7 @@ nvme-storage:vm-102-disk-0
 | VM après migration | Running |
 | Disque présent sur NVMe | Oui |
 
-## Conclusion
+## Conclusion du laboratoire initial
 
 Le disque `scsi0` de la VM 102 `Ahmed-Linux` a été déplacé avec succès de `local-lvm` vers `nvme-storage`.
 
@@ -142,3 +142,37 @@ Pour allouer dynamiquement l'espace de stockage et faciliter les snapshots.
 
 ### 7. Quel est l'avantage du NVMe pour les machines virtuelles ?
 Il offre des débits élevés et une faible latence, améliorant les performances des machines virtuelles.
+
+---
+
+## Libération du stockage local-lvm
+
+**Ahmed-Islam Belkacemi — 300147065 | INF1085**
+
+## Mise à jour du 13 décembre 2026
+Corrections réalisées avec l’aide de Ouassim Ahmed Benamira.
+
+## Diagnostic
+La VM 102 utilise un disque actif de 32 Gio sur `nvme-storage`, mais conservait un ancien volume `unused0` sur `local-lvm`.
+
+![Avant correction](images/01-avant.png)
+
+## Vérification du système invité
+Ubuntu est accessible, le disque de 32 Gio est visible et la racine utilise 45 % de sa capacité. Le service fwupd-refresh est en échec ; sa cause n’a pas été étudiée.
+
+![Disque dans Ubuntu](images/02-ubuntu.png)
+
+## Correction et validation
+L’ancien volume inutilisé a été supprimé. Les commandes de contrôle sur Proxmox sont :
+
+```bash
+qm config 102
+pvesm list local-lvm --vmid 102
+pvesm list nvme-storage --vmid 102
+qm status 102
+```
+
+![Configuration après correction](images/03-apres.png)
+
+La sortie finale confirme une liste local-lvm vide pour la VM 102, le volume `nvme-storage:vm-102-disk-0` présent (34359738368 octets) et `status: running`. La capture est tronquée ; ces dernières lignes ont été communiquées séparément. La présence d’une sauvegarde valide avant suppression n’a pas été documentée.
+

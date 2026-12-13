@@ -17,7 +17,7 @@ Déployer un serveur Web sécurisé avec Nginx, HTTPS et UFW sur une machine vir
 | Serveur | server197 |
 | Machine virtuelle | 102 - Ahmed-Linux |
 | Système | Ubuntu 24.04.5 LTS |
-| Adresse IP | 10.7.236.163 |
+| Adresse IP initiale | 10.7.236.163 |
 | Serveur Web | Nginx 1.24.0 |
 | Pare-feu | UFW |
 | Certificat | Autosigné RSA 2048 bits |
@@ -103,7 +103,7 @@ Résultats des tests :
 
 ![Redirection HTTPS](images/06-redirection-http-https.png)
 
-## 7. Test final depuis Windows
+## 7. Test initial depuis Windows
 
 L'accès direct à la VM depuis Windows étant bloqué, un tunnel SSH passant par le serveur Proxmox a été utilisé.
 
@@ -117,7 +117,7 @@ Adresse utilisée dans Chrome : `https://localhost:8443`
 
 Le navigateur affiche un avertissement, car le certificat est autosigné et ne correspond pas au nom localhost. Le chiffrement HTTPS fonctionne, mais le certificat n'est pas reconnu comme fiable par le navigateur.
 
-## Résultats
+## Résultats avant correction réseau
 
 | Fonctionnalité | Résultat |
 |---|---|
@@ -128,8 +128,55 @@ Le navigateur affiche un avertissement, car le certificat est autosigné et ne c
 | Redirection HTTP vers HTTPS | Fonctionnelle |
 | Page Web personnalisée | Accessible via tunnel SSH |
 
-## Conclusion
+## Conclusion du projet initial
 
 Le serveur Web Nginx a été déployé avec succès sur Ubuntu. Le projet intègre le chiffrement HTTPS, la redirection HTTP vers HTTPS et la protection des connexions entrantes avec UFW.
 
 Ce laboratoire permet de mettre en pratique l'administration Linux, la configuration des services réseau et la sécurisation d'un serveur Web.
+
+---
+
+## Serveur Web Nginx avec HTTPS
+
+**Ahmed-Islam Belkacemi — 300147065 | INF1085**
+
+## Mise à jour du 13 décembre 2026
+Corrections réalisées avec l’aide de Ouassim Ahmed Benamira.
+
+## Objectif
+Rendre accessible le serveur Web existant sur Ubuntu, VM 102, à l’adresse assignée 10.7.236.162. La correction réseau du TP 3.VMs a rétabli son accès.
+
+```mermaid
+flowchart LR
+    A[Navigateur] -->|HTTP port 80| B[Nginx]
+    B -->|Redirection 301| C[HTTPS port 443]
+    C --> D[Page Web]
+```
+
+## Validation technique
+```bash
+sudo nginx -t
+systemctl is-active nginx
+systemctl is-enabled nginx
+curl -I http://10.7.236.162
+curl -kI https://10.7.236.162
+sudo ufw status
+```
+
+| Contrôle | Résultat |
+|---|---|
+| Syntaxe Nginx | Valide |
+| Service | Actif et activé au démarrage |
+| HTTP | 301 vers HTTPS |
+| HTTPS | 200 OK |
+| UFW | Actif, OpenSSH et Nginx Full autorisés |
+
+![Tests Nginx](images/01-tests.png)
+
+## Démonstration
+Le navigateur affiche la page personnalisée Ahmed-Islam Belkacemi à l’adresse https://10.7.236.162/.
+
+![Page HTTPS](images/02-site.png)
+
+Le test `curl -k` ne valide pas la confiance du certificat. Aucun redémarrage ni test de confiance TLS complet n’a été documenté. Nginx était déjà installé ; il n’a pas été réinstallé pendant cette correction.
+
