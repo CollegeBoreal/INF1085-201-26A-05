@@ -84,3 +84,17 @@ Le statut `running` confirme que la VM tourne. Pour vérifier le démarrage d’
 Dans **VM Disks**, le stockage `nvme-storage` de type LVM-Thin contient `vm-201-disk-0` au format raw, de 40 Gio. Sur `local-lvm`, deux volumes raw apparaissent pour la VM 201 : `vm-201-disk-0` de 40 Gio et `vm-201-disk-1` de 32 Gio.
 
 Le nom `vm-201-disk-0` existe donc sur les deux stockages. Dans **Hardware**, le préfixe `nvme-storage` identifie le disque actif `scsi0`. La copie de 40 Gio sur `local-lvm` figure sous **Unused Disk 0**. L’installateur Ubuntu propose le disque de 32 Gio `scsi1` pour le partitionnement guidé avec LVM.
+
+
+## Partitionnement Ubuntu sur le disque de 32 Gio
+
+Le 13 décembre 2026, j’ai validé le plan guidé sur `scsi1`. Le journal de l’installateur identifie la cible comme `disk-sdb` et indique la création des partitions, du groupe de volumes et du volume logique.
+
+| Élément du plan validé | Taille | Fonction |
+| --- | ---: | --- |
+| Partition 1 | 1 Mio | Amorçage GRUB en mode BIOS |
+| Partition 2 | 2 Gio | `/boot` en ext4 |
+| Partition 3 | 29,997 Gio | Volume physique du groupe `ubuntu-vg-1` |
+| Volume logique `ubuntu-lv` | 14,996 Gio | Racine `/` en ext4 |
+
+Dans `ubuntu-vg-1`, environ 15 Gio restent disponibles pour agrandir un volume ou en créer un autre. Cet espace appartient au groupe LVM dans Ubuntu. Proxmox mesure séparément l’espace utilisé sur le stockage `local-lvm` de l’hôte.
