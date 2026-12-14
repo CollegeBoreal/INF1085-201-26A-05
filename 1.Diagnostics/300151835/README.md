@@ -32,6 +32,19 @@ Ce relevé décrit la configuration en service. Le test POST avec chaque process
 
 <img width="1361" height="516" alt="Résumé Proxmox de server198, processeurs et mémoire" src="https://github.com/user-attachments/assets/8a0f50f0-2433-4a3a-be9e-64a09db58499" />
 
+## Partitionnement des disques de server198
+
+Dans **Proxmox → server198 → Disks**, les deux disques affichent **GPT → Yes**. Les tailles ci-dessous reprennent les unités décimales affichées par Proxmox.
+
+| Disque | Capacité | Partitions observées |
+| --- | ---: | --- |
+| `/dev/sda` | 293,56 Go | `sda1` pour le démarrage BIOS (1,03 Mo), `sda2` pour EFI (1,07 Go) et `sda3` pour LVM (292,49 Go) |
+| `/dev/nvme0n1` | 1,02 To | `nvme0n1p1` pour LVM (1,02 To) |
+
+<img width="540" height="179" alt="Tables GPT et partitions des disques du nœud server198" src="https://github.com/user-attachments/assets/1a4f8941-3186-4241-b1d4-10387a5efcef" />
+
+La capture montre le partitionnement après installation. La colonne **Usage** indique que LVM utilise deux partitions. Pour connaître le système de fichiers de chaque volume logique, on peut exécuter `lsblk -f` sur l’hôte. Le [rapport de stockage](../../5.Storage/300151835/README.md) présente séparément les partitions et les points de montage dans la VM 201.
+
 ## Test comparatif à réaliser au laboratoire
 
 1. Relever les voyants et messages du HP ProLiant DL360 G6. Noter s’il passe le POST, le test automatique au démarrage.
