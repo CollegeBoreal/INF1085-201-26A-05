@@ -16,7 +16,7 @@
 
 ![Configuration matérielle de Liza-VM dans Proxmox](https://github.com/user-attachments/assets/462d1aba-1057-4697-96aa-54f6b18333b5)
 
-La console affiche Ubuntu 24.04.3 LTS après le redémarrage. L’adresse `10.7.236.173` est celle attribuée par le cours. La VM a reçu `10.7.237.39/23` par DHCP. Le service SSH est inactif.
+La console affiche Ubuntu 24.04.3 LTS après le redémarrage. L’adresse `10.7.236.173` est celle attribuée par le cours. La VM utilise maintenant `10.7.236.173/23` et le service SSH est actif.
 
 
 1. Ouvrir Proxmox sur le serveur du groupe. Si la VM attribuée existe, ouvrir sa console. Si elle doit être créée, choisir **Create VM**.
@@ -73,7 +73,7 @@ Faire confirmer par le professeur que la connexion SSH avec sa clé publique fon
 
 Sur `server198`, la VM `201 (Liza-VM)` fonctionne avec 4 Gio de mémoire et deux cœurs sur un socket. Le contrôleur SCSI affiché est `LSI 53C895A`. La carte VirtIO utilise le pont `vmbr0`. Le lecteur `ide2` contient `ubuntu-24.04.3-live-server-amd64.iso`.
 
-La console affiche **Guided storage configuration**. Le disque sélectionné est `QEMU_QEMU_HARDDISK_drive-scsi1` de 32 Gio avec LVM activé. Le [relevé des volumes](../../5.Storage/300151835/README.md) permet de vérifier cette cible avant de valider le partitionnement. Le démarrage sur disque est confirmé ci-dessous. La connexion SSH reste à tester.
+La console affiche **Guided storage configuration**. Le disque sélectionné est `QEMU_QEMU_HARDDISK_drive-scsi1` de 32 Gio avec LVM activé. Le [relevé des volumes](../../5.Storage/300151835/README.md) permet de vérifier cette cible avant de valider le partitionnement. Le démarrage sur disque est confirmé ci-dessous. Le test local du port 22 figure en fin de rapport.
 
 
 ## Contrôles pendant l’installation du 13 décembre 2026
@@ -112,10 +112,21 @@ Après éjection de l’ISO du lecteur `ide2`, la VM a démarré sur `scsi1`. La
 
 <img width="335" height="30" alt="Premier démarrage sur disque de la VM 201" src="https://github.com/user-attachments/assets/6f66e063-171d-4bb8-844c-2fbfa79c3208" />
 
-## Contrôles après redémarrage
+## Premier démarrage avant la configuration réseau
 
-Le nom `ubuntu-300151835` apparaît dans la console. `ens18` est active sur `10.7.237.39/23` avec la passerelle `10.7.237.1`. Cette adresse DHCP diffère de celle du cours. Le service `ssh` est inactif. Les vérifications ont été effectuées dans noVNC.
+Le nom `ubuntu-300151835` apparaît dans la console. `ens18` était active sur `10.7.237.39/23` avec la passerelle `10.7.237.1`. Cette adresse DHCP diffère de celle du cours. Le service `ssh` était alors inactif. Les vérifications ont été effectuées dans noVNC.
 
 `lsblk` confirme que `/boot` se trouve sur `sdb2` et que le volume logique de 15 Gio sur `sdb3` héberge `/`. `df -h /` indique 41 % d’occupation. Le disque `sda` de 40 Gio apparaît sans point de montage.
 
 <img width="760" height="410" alt="Réseau, volumes et état SSH après démarrage" src="https://github.com/user-attachments/assets/d81c6d98-ed97-4efb-8914-89e6f0072bcf" />
+
+## Adresse statique et validation SSH
+
+Après trois sondes ARP sans réponse, j’ai configuré `ens18` avec Netplan et validé le changement avec `netplan try`. L’adresse est `10.7.236.173/23` et la route par défaut passe par `10.7.237.1`.
+
+- `sshd -t` a validé la configuration d’OpenSSH Server.
+- `systemctl is-enabled ssh` renvoie `enabled` et `systemctl is-active ssh` renvoie `active`.
+- Depuis la VM, le port 22 de `10.7.236.173` renvoie la bannière OpenSSH 9.6p1.
+- L’empreinte de la clé inscrite dans `~/.ssh/authorized_keys` correspond à celle de la clé publique du [cours](../README.md). La connexion depuis le poste du professeur reste à confirmer avec `ssh ubuntu@10.7.236.173`.
+
+<img width="1150" height="227" alt="Adresse statique, route, service SSH et empreinte de la clé du cours" src="https://github.com/user-attachments/assets/7cc2bb99-e848-4dfa-a386-8e51d18532d0" />
