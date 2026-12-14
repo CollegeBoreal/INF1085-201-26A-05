@@ -4,7 +4,7 @@
 
 ## Résultat observé sur Proxmox
 
-Le 8 décembre 2026, sur `server198`, j’ai déplacé le disque système `scsi0` de 40 Gio de **201 (Liza-VM)** via **Hardware → Disk Action → Move Storage**. La tâche **VM 201 - Move disk** affiche **OK**.
+Le 8 décembre 2026, sur `server198`, j’ai déplacé le disque virtuel `scsi0` de 40 Gio de **201 (Liza-VM)** via **Hardware → Disk Action → Move Storage**. La tâche **VM 201 - Move disk** affiche **OK**.
 
 | Vérification dans Hardware | Volume |
 | --- | --- |
@@ -13,7 +13,7 @@ Le 8 décembre 2026, sur `server198`, j’ai déplacé le disque système `scsi0
 | Copie source conservée comme `Unused Disk 0` | `local-lvm:vm-201-disk-0` |
 
 La VM est restée démarrée pendant la migration. Le [tableau du cours](../../3.VMs/.scripts/Check.md) confirme le **VMID 201**.
-<img width="1431" height="598" alt="image" src="https://github.com/user-attachments/assets/462d1aba-1057-4697-96aa-54f6b18333b5" />
+<img width="1431" height="598" alt="Disques de la VM 201 après la migration vers nvme-storage" src="https://github.com/user-attachments/assets/462d1aba-1057-4697-96aa-54f6b18333b5" />
 
 ## Procédure en ligne de commande
 
@@ -27,15 +27,20 @@ qm config 201
 pvesm status
 ```
 
-2. Commande équivalente à la migration déjà effectuée dans l’interface Proxmox.
+2. La commande suivante documente la migration déjà effectuée. Si `scsi0` pointe déjà vers `nvme-storage`, passer directement aux vérifications de l’étape 3.
 
 ```bash
 qm move_disk 201 scsi0 nvme-storage
-qm config 201
-pvesm list nvme-storage --vmid 201
 ```
 
-3. Vérifier que le disque actif pointe vers `nvme-storage` et que la VM démarre.
+3. Contrôler les volumes associés à la VM et son état.
+
+```bash
+qm config 201
+pvesm list nvme-storage --vmid 201
+pvesm list local-lvm --vmid 201
+qm status 201
+```
 
 Le déplacement est confirmé dans la section ci-dessus. Les sorties de `qm config 201` et `pvesm list nvme-storage --vmid 201`, ainsi que le démarrage d’Ubuntu, restent à relever sur le serveur.
 
@@ -61,8 +66,14 @@ pvesm status
 
 Le stockage attendu est `nvme-storage` de type `lvmthin`. S’il manque, identifier le disque réservé au laboratoire et confirmer qu’il est libre avant d’appliquer la [procédure du cours](../README.md). Après la migration, comparer `qm config 201` avant et après, puis démarrer la VM et vérifier SSH. Si le disque source apparaît encore sous `unusedN`, confirmer le fonctionnement du nouveau disque et la disponibilité d’une sauvegarde avant de demander la suppression de la copie source pour libérer `local-lvm`.
 
-## Captures
+## Lecture de la configuration après migration
 
-Après le laboratoire, ajouter les preuves dans `images/` et adapter le nom dans ce lien exemple.
+La [configuration matérielle de la VM 201](../../3.VMs/300151835/README.md) permet de distinguer les trois entrées.
 
-`![Résultat du laboratoire](images/verification.png)`
+| Entrée | Interprétation |
+|---|---|
+| `scsi0` | Disque de 40 Gio déplacé vers `nvme-storage`. |
+| `scsi1` | Second disque de 32 Gio sur `local-lvm`, prévu pour Ubuntu. |
+| `unused0` | Ancienne copie du disque de 40 Gio conservée sur `local-lvm`. |
+
+Le statut `running` confirme que la VM tourne. Pour vérifier le démarrage d’Ubuntu, ouvrir sa console et comparer `findmnt /` et `lsblk` afin de localiser la racine.
