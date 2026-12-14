@@ -30,6 +30,10 @@ Le domaine PAM utilise le compte Linux créé sur le nœud Proxmox du groupe 2, 
 
 L’option `--allow-bad-names` permet de créer le nom avec la majuscule demandée. Pour un compte existant, employer la casse exacte de son nom dans les commandes Linux, PAM et SSH.
 
+## Traçabilité et accès de secours
+
+Un compte nominatif permet de retrouver l’auteur des opérations dans le journal des tâches Proxmox. Le compte `root@pam` est réservé aux interventions de récupération et de maintenance d’urgence. Le rôle `Administrator` sur `/` donne des droits étendus dans Proxmox. Les droits Linux du compte se vérifient séparément avec `id`.
+
 ## Vérifications à joindre
 
 Dans le shell de `server198`, vérifier le compte local, son entrée PAM et le rôle attribué.
@@ -37,7 +41,10 @@ Dans le shell de `server198`, vérifier le compte local, son entrée PAM et le r
 ```bash
 id B300151835
 pveum user list | grep -F B300151835@pam
+pveum role list | grep -w Administrator
 pveum acl list | grep -F B300151835@pam
 ```
+
+La liste des rôles confirme que `Administrator` existe. La ligne ACL doit associer `B300151835@pam`, `/` et `Administrator`.
 
 Joindre une capture des résultats et une capture de la connexion avec le compte étudiant. Dans la session SSH, exécuter `whoami` et `hostname` pour identifier le compte et le serveur. Ces vérifications restent à effectuer sur le réseau du labo.
