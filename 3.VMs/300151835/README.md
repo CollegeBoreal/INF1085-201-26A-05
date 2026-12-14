@@ -74,3 +74,18 @@ Faire confirmer par le professeur que la connexion SSH avec sa clé publique fon
 Sur `server198`, la VM `201 (Liza-VM)` fonctionne avec 4 Gio de mémoire et deux cœurs sur un socket. Le contrôleur SCSI affiché est `LSI 53C895A`. La carte VirtIO utilise le pont `vmbr0`. Le lecteur `ide2` contient `ubuntu-24.04.3-live-server-amd64.iso`.
 
 La console affiche **Guided storage configuration**. Le disque sélectionné est `QEMU_QEMU_HARDDISK_drive-scsi1` de 32 Gio avec LVM activé. Le [relevé des volumes](../../5.Storage/300151835/README.md) permet de vérifier cette cible avant de valider le partitionnement. Le démarrage depuis le disque et la connexion SSH restent à tester après installation.
+
+
+## Contrôles pendant l’installation du 13 décembre 2026
+
+La console de la VM 201 a permis de vérifier les valeurs suivantes dans le terminal temporaire de l’installateur. Le système en cours d’installation est monté sous `/target`.
+
+| Commande | Résultat observé |
+| --- | --- |
+| `cat /target/etc/hostname` | `ubuntu-300151835` |
+| `ip -br -4 a` | `ens18` active, `10.7.237.136/23` |
+| `ip route` | Route par défaut via `10.7.237.1` sur `ens18`, attribuée par DHCP |
+| `lsblk /dev/sdb` | Disque de 32 Gio, `sdb2` monté sur `/target/boot`, volume logique sur `sdb3` monté sur `/target` |
+| `df -h /target` | 15 Gio au total, 5,6 Gio utilisés, 8,4 Gio disponibles, occupation de 41 % |
+
+Le bail DHCP et l’adresse attribuée par le cours (`10.7.236.173/23`) appartiennent au réseau `10.7.236.0/23`. Après redémarrage, vérifier l’adresse de `ens18` avant le test SSH. Dans Proxmox, l’ordre de démarrage observé est `ide2`, puis `scsi1`.
