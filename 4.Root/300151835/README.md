@@ -55,3 +55,9 @@ Joindre une capture des résultats et une capture de la connexion avec le compte
 La session Web ouverte via le VPN affichait `root@pam`. Elle a permis de consulter la configuration et la console de la VM 201. Dans **Datacenter → Permissions → Users**, la liste affichée ne contenait aucune entrée portant le matricule `300151835`.
 
 Le compte `ubuntu` créé pendant l’installation appartient au système invité. Pour valider le compte personnel sur l’hôte, il reste à vérifier son existence avec `id B300151835`, puis à contrôler son inscription dans Proxmox, ses droits effectifs et sa connexion SSH.
+
+## Vérification du compte local dans la VM 201
+
+Sur `ubuntu-300151835`, `whoami` renvoie `ubuntu` et `id` affiche l’UID 1000. La ligne `sudo:x:27:ubuntu` confirme que cet utilisateur appartient au groupe local `sudo`. Ces droits s’appliquent au système invité. Le rôle `Administrator` sur le nœud Proxmox se vérifie séparément dans les ACL du nœud.
+
+<img width="830" height="154" alt="Compte ubuntu et groupe sudo dans la console de la VM 201" src="https://github.com/user-attachments/assets/6f1dfbf6-5fb5-46e5-950c-fab03c8cd508" />
