@@ -66,4 +66,10 @@ Relever les disques physiques avec `lsblk`, puis comparer les options de `/proc/
 
 Après la connexion au VPN étudiant, FortiClient affichait une session active et des données reçues et envoyées. À l’adresse du [serveur attribué](../../3.VMs/.scripts/Check.md), le navigateur a reçu un certificat sur le port 8006 et affiché `NET::ERR_CERT_AUTHORITY_INVALID`.
 
-Le serveur répond sur ce port. Le navigateur ne reconnaît pas l’autorité qui a émis le certificat. La vérification de son empreinte auprès du collège reste nécessaire avant de reprendre les contrôles sur le nœud.
+Le serveur répond sur ce port. Le navigateur ne reconnaît pas l’autorité qui a émis le certificat. L’empreinte du certificat reste à confirmer auprès du collège.
+
+### Accès à la console par le VPN
+
+Après connexion à Proxmox, le résumé de `Liza-VM` indique `running` sur `server198`, avec 2 vCPU, 4 Gio de mémoire et un disque de démarrage de 32 Gio. La console noVNC a permis de terminer l’installation d’Ubuntu et de redémarrer la VM. Le résumé indique aussi `No Guest Agent configured`. Il faut donc consulter la console Linux pour relever l’adresse réseau.
+
+<img width="366" height="281" alt="Résumé de Liza-VM en fonctionnement sur server198" src="https://github.com/user-attachments/assets/ffd7eeba-00ad-4d37-9daf-17a3f6f6a8ee" />
