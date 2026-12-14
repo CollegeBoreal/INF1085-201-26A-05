@@ -98,3 +98,10 @@ Le 13 décembre 2026, j’ai validé le plan guidé sur `scsi1`. Le journal de l
 | Volume logique `ubuntu-lv` | 14,996 Gio | Racine `/` en ext4 |
 
 Dans `ubuntu-vg-1`, environ 15 Gio restent disponibles pour agrandir un volume ou en créer un autre. Cet espace appartient au groupe LVM dans Ubuntu. Proxmox mesure séparément l’espace utilisé sur le stockage `local-lvm` de l’hôte.
+
+
+## Vérification LVM dans la VM 201
+
+La commande `pvs` associe `/dev/sdb3` à `ubuntu-vg-1`. La commande `vgs` indique 15 Gio libres dans ce groupe et `lvs` affiche le volume logique `ubuntu-lv` d’environ 15 Gio. La racine apparaît sous `/target` pendant l’installation.
+
+![Relevé des partitions et volumes sur ubuntu-300151835](https://github.com/user-attachments/assets/4543e7a4-c231-47e0-9956-5495093b3905)
