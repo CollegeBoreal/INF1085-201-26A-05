@@ -6,6 +6,18 @@
 
 Le script `inventaire.sh` enregistre le système, le nombre de processeurs logiques, la mémoire, les disques et les interfaces réseau. Il peut être exécuté avec un compte utilisateur ordinaire sur une VM Debian ou Ubuntu.
 
+## Vérifier le projet sur la VM 201
+
+Depuis le réseau du collège, avec la clé privée correspondant à la clé du cours, exécuter cette commande pour lire le rapport existant dans le répertoire personnel du compte `ubuntu`.
+
+```bash
+ssh ubuntu@10.7.236.173 'cat ~/inventaire-statique.txt'
+```
+
+Dans la console de la VM, j’ai vérifié le nom d’hôte `ubuntu-300151835`, la passerelle `10.7.237.1`, les permissions du fichier `authorized_keys` et les cinq sections du rapport. Le [test depuis server198](../../3.VMs/300151835/README.md) confirme la réponse du service SSH. La lecture du rapport à distance avec la clé du cours reste à confirmer.
+
+<img width="753" height="178" alt="Compte ubuntu, route par défaut, permissions SSH et contrôle des cinq sections" src="https://github.com/user-attachments/assets/08e7c97a-67e3-419c-bafa-db162553c256" />
+
 ## Exécution locale sous VirtualBox
 
 Le 13 décembre 2026, `bash -n inventaire.sh` a validé la syntaxe. Le script a créé `inventaire-300151835.txt` sur `ubuntu-300151835`. Le test `test -s` a confirmé que le rapport contenait des données et `grep -c '^=== '` a compté les **5 sections attendues**.
