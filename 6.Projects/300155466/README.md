@@ -2,10 +2,10 @@
 
 ## Informations personnelles
 
-- Étudiante : Hana Rekhila
-- Matricule : 300155466
-- Cours : INF1085 – Administration Linux
-- Session : Automne 2026
+- **Étudiante :** Hana Rekhila
+- **Matricule :** 300155466
+- **Cours :** INF1085 – Administration Linux
+- **Session :** Automne 2026
 
 ## 1. Présentation du projet
 
@@ -13,11 +13,13 @@ Task Manager est une application Web permettant
 de gérer et d'organiser les tâches quotidiennes,
 personnelles et scolaires.
 
-## 2. Objectif du projet
+## 2. Objectifs du projet
 
-Développer une application Web interactive
-avec Flutter et Dart, permettant de gérer
-les tâches et de suivre leur progression.
+- Développer une application Web interactive.
+- Ajouter, modifier et supprimer des tâches.
+- Gérer les catégories et les priorités.
+- Suivre la progression des tâches.
+- Préparer l'application pour un déploiement Web.
 
 ## 3. Technologies utilisées
 
@@ -27,8 +29,10 @@ les tâches et de suivre leur progression.
 - Visual Studio Code
 - Windows PowerShell
 - Microsoft Edge
+- Proxmox VE
+- Ubuntu
 
-## 4. Installation et configuration
+## 4. Installation et exécution
 
 Installation des dépendances :
 
@@ -36,112 +40,127 @@ Installation des dépendances :
 flutter pub get
 ```
 
-Installation du package de sauvegarde :
-
-```powershell
-flutter pub add shared_preferences
-```
-
-## 5. Exécution de l'application
+Exécution de l'application :
 
 ```powershell
 flutter run -d edge --web-port=8080
 ```
 
-Adresse locale : http://localhost:8080
+Adresse locale :
 
-## 6. Interface principale
+http://localhost:8080
 
-L'application possède une interface simple
-avec un tableau de progression.
+## 5. Fonctionnalités de l'application
 
-![Accueil](images/01-interface-accueil.png)
+### 5.1. Interface d'accueil
 
-## 7. Ajout des tâches
+L'interface principale permet de consulter les tâches
+et leur progression.
 
-L'utilisateur peut ajouter une tâche,
-choisir une catégorie et définir sa priorité.
+<img src="https://github.com/CollegeBoreal/INF1085-201-26A-05/blob/main/6.Projects/300155466/01-interface-accueil.png?raw=true" width="600">
 
-![Ajout](images/02-ajout-tache.png)
+### 5.2. Ajout d'une tâche
 
-## 8. Gestion de la progression
+L'utilisateur peut ajouter une tâche en choisissant
+son nom, sa catégorie et sa priorité.
 
-La progression est calculée automatiquement
-selon le nombre de tâches terminées.
+<img src="https://github.com/CollegeBoreal/INF1085-201-26A-05/blob/main/6.Projects/300155466/02-ajout-tache.png?raw=true" width="600">
 
-![Progression](images/03-progression.png)
+### 5.3. Progression des tâches
 
-## 9. Mode sombre
+La barre de progression calcule le pourcentage
+des tâches terminées.
 
-L'utilisateur peut changer le thème
-de l'application.
+<img src="https://github.com/CollegeBoreal/INF1085-201-26A-05/blob/main/6.Projects/300155466/03-progression.png?raw=true" width="600">
 
-![Mode sombre](images/04-mode-sombre.png)
+### 5.4. Application Web
 
-## 10. Modification des tâches
+Exécution de l'application dans le navigateur Microsoft Edge.
 
-L'utilisateur peut modifier le nom,
-la catégorie et la priorité d'une tâche.
+<img src="https://github.com/CollegeBoreal/INF1085-201-26A-05/blob/main/6.Projects/300155466/04-application-web.png?raw=true" width="600">
 
-![Modification](images/05-modification-tache.png)
+### 5.5. Modification d'une tâche
 
-## 11. Sauvegarde automatique
+L'utilisateur peut modifier le nom, la catégorie
+et la priorité d'une tâche existante.
 
-Les tâches sont enregistrées localement
-avec SharedPreferences et restent disponibles
-après l'actualisation du navigateur.
+<img src="https://github.com/CollegeBoreal/INF1085-201-26A-05/blob/main/6.Projects/300155466/05-modification-tache.png?raw=true" width="600">
 
-![Sauvegarde](images/06-sauvegarde-automatique.png)
+### 5.6. Test de l'application
 
-## 12. Filtrage des tâches
+Vérification du fonctionnement des différentes
+fonctionnalités de Task Manager.
 
-L'application propose trois filtres :
+<img src="https://github.com/CollegeBoreal/INF1085-201-26A-05/blob/main/6.Projects/300155466/05-test-application.png?raw=true" width="600">
 
-- Toutes
-- En cours
-- Terminées
+### 5.7. Filtrage des tâches
 
-![Filtrage](images/07-filtre-terminees.png)
+L'application permet d'afficher toutes les tâches,
+les tâches en cours ou les tâches terminées.
 
-## 13. Compilation Web
+<img src="https://github.com/CollegeBoreal/INF1085-201-26A-05/blob/main/6.Projects/300155466/07-filtre-terminees.png?raw=true" width="600">
+
+## 6. Compilation Web
+
+J'ai compilé mon application avec la commande :
 
 ```powershell
 flutter build web
 ```
 
 La compilation a été réalisée avec succès.
-Les fichiers générés se trouvent dans build/web.
 
-![Compilation](images/08-compilation-finale.png)
+<img src="https://github.com/CollegeBoreal/INF1085-201-26A-05/blob/main/6.Projects/300155466/06-compilation-web.png?raw=true" width="600">
 
-## 14. Tests et vérification
+### 6.1. Fichiers générés
+
+Les fichiers nécessaires au déploiement Web
+sont générés dans le dossier `build/web`.
+
+<img src="https://github.com/CollegeBoreal/INF1085-201-26A-05/blob/main/6.Projects/300155466/fichiers-web.png?raw=true" width="600">
+
+## 7. Environnement Linux
+
+### 7.1. Machine virtuelle Proxmox
+
+Préparation de l'environnement Ubuntu sur Proxmox VE.
+
+<img src="https://github.com/CollegeBoreal/INF1085-201-26A-05/blob/main/6.Projects/300155466/07-machine-virtuelle.png?raw=true" width="600">
+
+### 7.2. Vérification réseau
+
+Vérification des informations réseau pour préparer
+la connexion au serveur.
+
+<img src="https://github.com/CollegeBoreal/INF1085-201-26A-05/blob/main/6.Projects/300155466/08-adresse-ip.png?raw=true" width="600">
+
+## 8. Résultats des tests
 
 | Fonctionnalité | Résultat |
 |---|---|
-| Ajout des tâches | Réussi |
-| Modification | Réussi |
-| Progression | Réussi |
-| Mode sombre | Réussi |
-| Sauvegarde locale | Réussi |
-| Filtre Terminées | Réussi |
-| Suppression | À vérifier |
-| Compilation Web | Réussi |
+| Ajout de tâches | Réussi |
+| Modification de tâches | Réussie |
+| Suppression de tâches | Testée |
+| Barre de progression | Fonctionnelle |
+| Filtrage des tâches terminées | Fonctionnel |
+| Mode clair | Fonctionnel |
+| Mode sombre | Fonctionnel |
+| Compilation Web | Réussie |
+| Exécution locale | Réussie |
+| Déploiement Ubuntu | Non finalisé |
 
-## 15. Difficultés rencontrées
+## 9. Difficultés rencontrées
 
-J'ai rencontré des difficultés de connexion
-SSH au serveur Linux.
+J'ai rencontré des difficultés lors de la connexion
+SSH au serveur Ubuntu. J'ai donc poursuivi le
+développement et les tests dans un environnement local.
 
-J'ai poursuivi le développement sous Windows.
-Le déploiement avec Nginx sur Ubuntu
-reste à réaliser.
+## 10. Conclusion
 
-## 16. Conclusion
+Ce projet m'a permis de développer une application
+Web interactive avec Flutter et Dart, de tester
+ses fonctionnalités et de préparer les fichiers
+nécessaires à son déploiement.
 
-Ce projet m'a permis de développer une
-application Web avec Flutter, de gérer
-les données locales et de tester plusieurs
-fonctionnalités interactives.
-
-L'application fonctionne localement
-dans le navigateur.
+L'application fonctionne correctement en local.
+Le déploiement sur Ubuntu reste à finaliser.
