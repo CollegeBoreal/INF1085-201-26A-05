@@ -54,7 +54,9 @@ Joindre une capture des résultats et une capture de la connexion avec le compte
 
 La session Web ouverte via le VPN affichait `root@pam`. Elle a permis de consulter la configuration et la console de la VM 201. Dans **Datacenter → Permissions → Users**, la liste affichée ne contenait aucune entrée portant le matricule `300151835`.
 
-Le compte `ubuntu` créé pendant l’installation appartient au système invité. Pour valider le compte personnel sur l’hôte, il reste à vérifier son existence avec `id B300151835`, puis à contrôler son inscription dans Proxmox, ses droits effectifs et sa connexion SSH.
+Le compte `ubuntu` créé pendant l’installation appartient au système invité. Sur `server198`, la commande `id B300151835` a renvoyé `no such user`. Le système ne reconnaît donc pas encore mon identifiant. La création du compte sur le serveur partagé, son inscription dans Proxmox et les tests de connexion restent à faire.
+
+<img width="334" height="25" alt="Résultat de la vérification de mon identifiant sur server198" src="https://github.com/user-attachments/assets/75cafcf3-dcef-4705-a5da-a80c7856dbb8" />
 
 ## Vérification du compte local dans la VM 201
 
