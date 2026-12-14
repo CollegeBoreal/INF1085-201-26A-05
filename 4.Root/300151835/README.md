@@ -48,3 +48,10 @@ pveum acl list | grep -F B300151835@pam
 La liste des rôles confirme que `Administrator` existe. La ligne ACL doit associer `B300151835@pam`, `/` et `Administrator`.
 
 Joindre une capture des résultats et une capture de la connexion avec le compte étudiant. Dans la session SSH, exécuter `whoami` et `hostname` pour identifier le compte et le serveur. Ces vérifications restent à effectuer sur le réseau du labo.
+
+
+## Contrôle des identités sur server198 le 13 décembre 2026
+
+La session Web ouverte via le VPN affichait `root@pam`. Elle a permis de consulter la configuration et la console de la VM 201. Dans **Datacenter → Permissions → Users**, la liste affichée ne contenait aucune entrée portant le matricule `300151835`.
+
+Le compte `ubuntu` créé pendant l’installation appartient au système invité. Pour valider le compte personnel sur l’hôte, il reste à vérifier son existence avec `id B300151835`, puis à contrôler son inscription dans Proxmox, ses droits effectifs et sa connexion SSH.
