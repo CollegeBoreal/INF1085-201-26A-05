@@ -42,17 +42,19 @@ Après authentification par mot de passe, `whoami` a renvoyé `B300151835` et `h
 
 <img width="913" height="165" alt="Test SSH de la VM 201 vers server198 avec le compte B300151835" src="https://github.com/user-attachments/assets/5b0f3def-6b22-40dd-ab39-b68032a38bc9" />
 
-### Connexion par clé personnelle à vérifier
+### Installation de la clé SSH personnelle
 
-Sur un poste personnel, créer une paire de clés si nécessaire, installer la clé publique et tester la connexion.
+J’ai créé une paire de clés Ed25519 sur mon PC Windows. La clé publique a été installée sur `server198` dans `~/.ssh/authorized_keys` du compte `B300151835`. Les empreintes SHA256 relevées sur le PC et sur le serveur sont identiques. Le répertoire `.ssh` a les permissions `700` et le fichier `authorized_keys` a les permissions `600`.
 
-```bash
-ssh-keygen -t ed25519
-ssh-copy-id B300151835@10.7.236.198
-ssh B300151835@10.7.236.198
+<img width="449" height="172" alt="Compte personnel, permissions et empreinte de la clé publique installée sur server198" src="https://github.com/user-attachments/assets/997b79bc-9c7a-4ac0-bb3f-57aefb29eee2" />
+
+Le test SSH par mot de passe depuis Ubuntu a réussi. Pour vérifier séparément la connexion par clé depuis Windows, exécuter la commande suivante dans le dossier de la clé. Le mode `BatchMode` désactive la demande de mot de passe.
+
+```powershell
+ssh -o BatchMode=yes -o IdentitiesOnly=yes -i .\id_ed25519_inf1085 B300151835@10.7.236.198 "whoami; hostname"
 ```
 
-Le test par clé doit permettre de se connecter sans saisir le mot de passe du compte Linux.
+Le test depuis Windows reste à confirmer. La tentative a été bloquée sur le port 22 avant l’authentification.
 
 ## Traçabilité et accès de secours
 
