@@ -62,9 +62,13 @@ cat /sys/devices/system/cpu/online
 lscpu
 ```
 
-## Vérifications restantes sur le nœud
+## Vérification du démarrage sur server198
 
-Comparer les options de `/proc/cmdline` aux paramètres de dépannage. Confirmer avec `lscpu` le nombre de processeurs logiques actifs au démarrage.
+Le fichier `/proc/cmdline` contient `nomodeset` et `acpi=off`. Les deux paramètres de dépannage du cours sont donc actifs au démarrage observé.
+
+Le fichier `/sys/devices/system/cpu/online` affiche `0-7`. La commande `lscpu` confirme huit processeurs logiques en ligne, avec deux sockets, quatre cœurs par socket et un fil d’exécution par cœur. Les deux processeurs physiques sont reconnus.
+
+<img width="454" height="149" alt="Résultats de lscpu et paramètres du noyau sur server198" src="https://github.com/user-attachments/assets/8f65de8e-58a2-49e9-be23-bf0188a61edf" />
 
 
 ## Test d’accès depuis la maison du 13 décembre 2026
