@@ -26,27 +26,26 @@ Le rapport indique un processeur logique, 1,9 Gio de mémoire et un disque de 25
 
 ## Exécution et validation sur la VM 201
 
-L’inventaire est prévu pour la VM **201 (Liza-VM)** du groupe 2. Le cours indique `ubuntu@10.7.236.173` comme cible SSH. La connexion reste à vérifier. Le script utilise les commandes standard `uname`, `hostname`, `nproc`, `free`, `lsblk` et `ip`. Le script écrit d’abord dans un fichier temporaire, puis publie le rapport complet quand toutes les commandes ont réussi. Le nom du rapport peut être passé en argument.
+Le 13 décembre 2026 à 22 h 23 à Toronto, le script [inventaire.sh](inventaire.sh) a été exécuté depuis la console noVNC de **201 (Liza-VM)**. Le rapport utilise l’heure UTC du 14 décembre à 03 h 23. La VM utilisait une adresse DHCP et son service SSH était inactif.
 
-Dans PowerShell, depuis le dossier contenant [inventaire.sh](inventaire.sh), transférer le script puis ouvrir la session SSH.
-
-```powershell
-scp .\inventaire.sh ubuntu@10.7.236.173:inventaire.sh
-ssh ubuntu@10.7.236.173
-```
-
-Dans Ubuntu, vérifier le nom de la machine avec `hostname`, puis lancer les contrôles suivants. Chaque étape dépend du succès de la précédente.
+### Vérifications
 
 ```bash
-bash -n inventaire.sh &&
-bash inventaire.sh inventaire-300151835.txt &&
-test -s inventaire-300151835.txt &&
-test "$(grep -c '^=== ' inventaire-300151835.txt)" -eq 5 &&
-cat inventaire-300151835.txt
+bash -n inventaire.sh && bash inventaire.sh
+f=inventaire-300151835.txt
+test -s "$f" && grep -c '^=== ' "$f" && cat "$f"
 ```
 
-La commande `grep -c` doit renvoyer `5`. `cat` affiche le rapport à joindre au devoir. Le rapport attendu contient les sections **Système**, **Processeurs logiques**, **Mémoire**, **Disques** et **Réseau**. L’exécution sur la VM et la capture de ses résultats restent à valider.
+La vérification de syntaxe a réussi. Le script a créé un fichier non vide et `grep` a compté **5 sections**.
 
-## Preuves à joindre pour la VM 201
+| Section | Résultat sur Proxmox |
+| --- | --- |
+| Système | ubuntu-300151835, Linux 6.8.0-155-generic x86_64 |
+| Processeurs logiques | 2 |
+| Mémoire | 3,8 Gio de RAM et 3,1 Gio de swap |
+| Disques | sda de 40 Gio et sdb de 32 Gio. Le volume logique de 15 Gio sur sdb3 héberge la racine. |
+| Réseau | ens18 active avec 10.7.237.39/23 |
 
-Joindre le rapport `inventaire-300151835.txt` et une capture du terminal montrant le nom de la machine et les cinq sections.
+[Transcription du rapport de la VM 201](inventaire-300151835.txt) · [Vérifications après démarrage](../../3.VMs/300151835/README.md)
+
+<img width="730" height="578" alt="Exécution de l’inventaire sur la VM 201 et cinq sections du rapport" src="https://github.com/user-attachments/assets/27b49086-0a81-4696-8d2e-de60af71d1c7" />
