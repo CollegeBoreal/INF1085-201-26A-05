@@ -29,9 +29,6 @@ Le HP ProLiant DL360 G6 est un serveur destiné aux environnements professionnel
 - Blocs d'alimentation.
 - Système de refroidissement et ventilateurs.
 
-**Image du serveur :**
-
-![Serveur HP ProLiant DL360 G6](images/serveur.jpg)
 
 ## 🔍 3. Identification des composants matériels
 
@@ -41,7 +38,7 @@ Le serveur utilise des processeurs Intel Xeon compatibles avec le socket LGA1366
 
 Le processeur est responsable de l'exécution des instructions et du traitement des données. Le serveur peut fonctionner avec un ou deux processeurs, selon sa configuration.
 
-![Processeur Intel Xeon](images/processeur.jpg)
+
 
 ### 3.2 Socket LGA1366
 
@@ -51,7 +48,7 @@ Contrairement à certains anciens sockets, les broches de connexion se trouvent 
 
 Un problème au niveau de ces broches peut empêcher le bon fonctionnement du processeur ou provoquer un échec du démarrage.
 
-![Socket LGA1366](images/socket.jpg)
+
 
 ### 3.3 Mémoire RAM
 
@@ -59,7 +56,7 @@ La mémoire vive (RAM) permet de stocker temporairement les données utilisées 
 
 Une mauvaise installation d'une barrette ou une incompatibilité peut provoquer des erreurs pendant le POST et empêcher le serveur de démarrer correctement.
 
-![Mémoire RAM](images/ram.jpg)
+
 
 ### 3.4 Disques et contrôleur RAID
 
@@ -67,7 +64,7 @@ Le serveur utilise des disques SAS pour le stockage des données.
 
 Le contrôleur RAID permet de regrouper plusieurs disques physiques afin de créer un volume logique. Il peut également fournir une tolérance aux pannes selon le niveau RAID choisi.
 
-![Disques et contrôleur RAID](images/disques.jpg)
+
 
 ### 3.5 Alimentation et refroidissement
 
@@ -75,7 +72,6 @@ Les blocs d'alimentation fournissent l'énergie électrique nécessaire au fonct
 
 Les ventilateurs assurent le refroidissement des composants. Une température trop élevée ou une défaillance du système de refroidissement peut provoquer l'arrêt du serveur.
 
-![Composants matériels](images/composants.jpg)
 
 ## 🧪 4. Diagnostic du problème de démarrage
 
@@ -99,7 +95,7 @@ Une inspection visuelle avec un bon éclairage et une loupe permet de repérer l
 
 Une réparation peut parfois être possible, mais elle doit être effectuée avec beaucoup de précision afin de ne pas casser les broches.
 
-![Inspection du socket](images/socket.jpg)
+
 
 ### Cas 2 : Socket fortement endommagé
 
@@ -125,9 +121,7 @@ Le BIOS permet ensuite de consulter les informations relatives au processeur, à
 
 Sur ce serveur HP, la touche F9 permet d'accéder au ROM-Based Setup Utility.
 
-![Écran POST](images/post.jpg)
 
-![Configuration BIOS](images/bios.jpg)
 
 **Informations à vérifier dans le BIOS :**
 
@@ -185,7 +179,7 @@ Les principales opérations sont :
 6. Enregistrer la configuration.
 7. Vérifier l'état du volume logique.
 
-![Configuration RAID](images/raid.jpg)
+
 
 ### 8.3 Formatage des disques
 
@@ -239,6 +233,12 @@ L'étude du HP ProLiant DL360 G6 montre qu'un problème de démarrage peut avoir
 Une démarche méthodique, basée sur l'inspection des composants et la vérification du POST et du BIOS, permet de réduire les possibilités et d'identifier la cause du problème.
 
 Enfin, la compréhension du contrôleur RAID et du formatage des disques est essentielle pour préparer le serveur à accueillir un système d'exploitation.
+<img width="1200" height="896" alt="img1" src="https://github.com/user-attachments/assets/ee2424d6-f07e-4f1c-a03e-c11168e3e639" />
+<img width="1200" height="896" alt="img2" src="https://github.com/user-attachments/assets/cdc5f556-5bf5-41d7-9300-f7c1300b9d22" />
+<img width="1573" height="868" alt="img3" src="https://github.com/user-attachments/assets/91b0d773-eb88-4e1e-8864-c37f7ea127a6" />
+<img width="1158" height="897" alt="img4" src="https://github.com/user-attachments/assets/62bd4de3-0d27-474c-b046-11adf8af3f22" />
+<img width="1393" height="867" alt="img5" src="https://github.com/user-attachments/assets/a2bad2e7-99c4-49e4-bc47-0d326e42e5a7" />
+<img width="1065" height="836" alt="img6" src="https://github.com/user-attachments/assets/f9c22a68-dd42-465f-8a3a-e5000b52f5a1" />
 
 ---
 
