@@ -38,11 +38,16 @@ lsmod
 
 Le [résumé du serveur](../../1.Diagnostics/300151835/README.md) indique deux sockets Intel Xeon E5540 à 2,53 GHz, huit processeurs logiques, 62,79 Gio de RAM et un démarrage en mode Legacy BIOS.
 
-La [migration du disque de la VM 201](../../5.Storage/300151835/README.md) confirme que le stockage `nvme-storage` a reçu le disque virtuel `scsi0` de 40 Gio. La commande `lsblk` sur l’hôte reste nécessaire pour identifier les disques physiques.
+La [migration du disque de la VM 201](../../5.Storage/300151835/README.md) confirme que le stockage `nvme-storage` a reçu le disque virtuel `scsi0` de 40 Gio. La vue **Disks** du nœud affiche un disque de 293,56 Go et un NVMe de 1,02 To. Le [relevé des partitions GPT](../../1.Diagnostics/300151835/README.md#partitionnement-des-disques-de-server198) détaille leur utilisation.
 
-## Paramètres du groupe 2
+## Configuration réseau vérifiée sur server198
 
-| Paramètre | Valeur du cours |
+Dans **System → Network**, le pont Linux `vmbr0` est actif et démarre automatiquement. Il relie les interfaces virtuelles au réseau physique par `nic0`. L’adresse de gestion est configurée sur le pont. La vue **System → DNS** indique `8.8.8.8` comme premier serveur DNS.
+
+<img width="915" height="181" alt="Interface nic0 du pont vmbr0, adresse CIDR et passerelle sur server198" src="https://github.com/user-attachments/assets/791f0a99-c314-40e9-9daa-58a31653cb55" />
+
+
+| Paramètre | Valeur observée |
 | --- | --- |
 | Hôte Proxmox | `10.7.236.198/23` |
 | Passerelle | `10.7.237.1` |
@@ -59,7 +64,7 @@ lscpu
 
 ## Vérifications restantes sur le nœud
 
-Relever les disques physiques avec `lsblk`, puis comparer les options de `/proc/cmdline` aux paramètres de dépannage. Confirmer avec `lscpu` le nombre de processeurs logiques actifs au démarrage.
+Comparer les options de `/proc/cmdline` aux paramètres de dépannage. Confirmer avec `lscpu` le nombre de processeurs logiques actifs au démarrage.
 
 
 ## Test d’accès depuis la maison du 13 décembre 2026
