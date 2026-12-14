@@ -21,7 +21,10 @@ Ce relevé décrit la configuration en service. Les voyants et le test POST avec
 | Voyants ou code de diagnostic | À relever |
 | POST de référence | À relever |
 | POST avec CPU2 | À relever |
-| Conclusion | À compléter |
+
+## Conclusion du diagnostic à distance
+
+Au moment du relevé, le serveur avait terminé son démarrage. Proxmox détectait les deux sockets et hébergeait la [VM 201](../../3.VMs/300151835/README.md). La cause de la panne initiale reste indéterminée. Pour isoler un défaut du processeur ou du socket, il faut comparer les résultats du POST dans les mêmes conditions.
 
 ## Interpréter le diagnostic
 
