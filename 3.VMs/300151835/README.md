@@ -67,3 +67,10 @@ La capture Proxmox figure dans la section Configuration vérifiée. Après l’i
 ```
 
 Faire confirmer par le professeur que la connexion SSH avec sa clé publique fonctionne.
+
+
+## Relevé du 13 décembre 2026 depuis le VPN étudiant
+
+Sur `server198`, la VM `201 (Liza-VM)` fonctionne avec 4 Gio de mémoire et deux cœurs sur un socket. Le contrôleur SCSI affiché est `LSI 53C895A`. La carte VirtIO utilise le pont `vmbr0`. Le lecteur `ide2` contient `ubuntu-24.04.3-live-server-amd64.iso`.
+
+La console affiche **Guided storage configuration**. Le disque sélectionné est `QEMU_QEMU_HARDDISK_drive-scsi1` de 32 Gio avec LVM activé. Le [relevé des volumes](../../5.Storage/300151835/README.md) permet de vérifier cette cible avant de valider le partitionnement. Le démarrage depuis le disque et la connexion SSH restent à tester après installation.
