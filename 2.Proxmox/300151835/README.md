@@ -60,3 +60,10 @@ lscpu
 ## Vérifications restantes sur le nœud
 
 Relever les disques physiques avec `lsblk`, puis comparer les options de `/proc/cmdline` aux paramètres de dépannage. Confirmer avec `lscpu` le nombre de processeurs logiques actifs au démarrage.
+
+
+## Test d’accès depuis la maison du 13 décembre 2026
+
+Après la connexion au VPN étudiant, FortiClient affichait une session active et des données reçues et envoyées. À l’adresse du [serveur attribué](../../3.VMs/.scripts/Check.md), le navigateur a reçu un certificat sur le port 8006 et affiché `NET::ERR_CERT_AUTHORITY_INVALID`.
+
+Le serveur répond sur ce port. Le navigateur ne reconnaît pas l’autorité qui a émis le certificat. La vérification de son empreinte auprès du collège reste nécessaire avant de reprendre les contrôles sur le nœud.
