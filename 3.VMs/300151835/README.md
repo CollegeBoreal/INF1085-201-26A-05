@@ -89,3 +89,15 @@ La console de la VM 201 a permis de vérifier les valeurs suivantes dans le term
 | `df -h /target` | 15 Gio au total, 5,6 Gio utilisés, 8,4 Gio disponibles, occupation de 41 % |
 
 Le bail DHCP et l’adresse attribuée par le cours (`10.7.236.173/23`) appartiennent au réseau `10.7.236.0/23`. Après redémarrage, vérifier l’adresse de `ens18` avant le test SSH. Dans Proxmox, l’ordre de démarrage observé est `ide2`, puis `scsi1`.
+
+
+### Installation sur la VM 201
+
+Le journal montre la création du volume LVM, l’installation de GRUB et le lancement des mises à jour de sécurité.
+
+<img width="1070" height="740" alt="clipboard" src="https://github.com/user-attachments/assets/10c66a3f-1a31-452d-8fe9-4d2f20edecc8" />
+
+
+Le terminal de l’installateur affiche le nom `ubuntu-300151835`, les paramètres réseau et les montages sous `/target`. Au moment de la capture, `df -h /target` indique 42 % d’espace utilisé.
+
+<img width="940" height="440" alt="clipboard" src="https://github.com/user-attachments/assets/4543e7a4-c231-47e0-9956-5495093b3905" />
