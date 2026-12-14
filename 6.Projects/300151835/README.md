@@ -49,3 +49,23 @@ La vérification de syntaxe a réussi. Le script a créé un fichier non vide et
 [Transcription du rapport de la VM 201](inventaire-300151835.txt) · [Vérifications après démarrage](../../3.VMs/300151835/README.md)
 
 <img width="730" height="578" alt="Exécution de l’inventaire sur la VM 201 et cinq sections du rapport" src="https://github.com/user-attachments/assets/27b49086-0a81-4696-8d2e-de60af71d1c7" />
+
+## Second inventaire après configuration du réseau
+
+Le 13 décembre à 23 h à Toronto (14 décembre à 04 h UTC), j’ai relancé le script dans la VM 201. Le nom de fichier passé en argument permet de conserver le premier relevé.
+
+```bash
+f=inventaire-statique.txt
+test ! -e "$f" && bash inventaire.sh "$f" && cat "$f"
+systemctl is-active ssh
+```
+
+| Vérification | Premier relevé | Second relevé |
+| --- | --- | --- |
+| Adresse IPv4 de `ens18` | `10.7.237.39/23` (DHCP) | `10.7.236.173/23` (statique) |
+| État du service SSH vérifié séparément | Inactif | Actif |
+| Racine `/` | Volume logique de 15 Gio sur `sdb3` | Même volume sur `sdb3` |
+
+Le second relevé montre aussi un volume logique de 19 Gio sur `sda3` sans point de montage. Les deux disques de 40 et 32 Gio restent visibles. Le contrôle de SSH confirme que le service fonctionne dans Ubuntu. La connexion depuis un autre poste reste à tester.
+
+<img width="795" height="714" alt="Inventaire de la VM 201 avec adresse statique et contrôle local du service SSH" src="https://github.com/user-attachments/assets/d257391f-d560-4f16-93d7-797a525046fc" />
