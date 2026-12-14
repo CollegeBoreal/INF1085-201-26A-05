@@ -42,7 +42,7 @@ pvesm list local-lvm --vmid 201
 qm status 201
 ```
 
-Le déplacement est confirmé dans la section ci-dessus. Les sorties de `qm config 201` et `pvesm list nvme-storage --vmid 201`, ainsi que le démarrage d’Ubuntu, restent à relever sur le serveur.
+Les captures de Proxmox et d’Ubuntu ci-dessous documentent les volumes et le démarrage. Les commandes ci-dessus permettent de reproduire la vérification sur l’hôte.
 
 ## Questions de réflexion
 
@@ -76,7 +76,7 @@ La [configuration matérielle de la VM 201](../../3.VMs/300151835/README.md) per
 | `scsi1` | Second disque de 32 Gio sur `local-lvm`, prévu pour Ubuntu. |
 | `unused0` | Ancienne copie du disque de 40 Gio conservée sur `local-lvm`. |
 
-Le statut `running` confirme que la VM tourne. Pour vérifier le démarrage d’Ubuntu, ouvrir sa console et comparer `findmnt /` et `lsblk` afin de localiser la racine.
+Après le démarrage, `lsblk` et `df` permettent de repérer la partition de démarrage et le volume monté sur `/`.
 
 
 ## Contrôle des volumes dans Proxmox le 13 décembre 2026
@@ -105,3 +105,11 @@ Dans `ubuntu-vg-1`, environ 15 Gio restent disponibles pour agrandir un volume o
 La commande `pvs` associe `/dev/sdb3` à `ubuntu-vg-1`. La commande `vgs` indique 15 Gio libres dans ce groupe et `lvs` affiche le volume logique `ubuntu-lv` d’environ 15 Gio. La racine apparaît sous `/target` pendant l’installation.
 
 ![Relevé des partitions et volumes sur ubuntu-300151835](https://github.com/user-attachments/assets/4543e7a4-c231-47e0-9956-5495093b3905)
+
+## Contrôle après le démarrage d’Ubuntu
+
+Dans la VM 201, `/dev/sdb` (32 Gio, `scsi1`) porte le système. La partition `/dev/sdb2` est montée sur `/boot`. Le volume logique `ubuntu-lv` du groupe `ubuntu-vg-1` est monté sur `/`. Le disque `/dev/sda` (40 Gio, `scsi0`) apparaît sans point de montage.
+
+![Disques et points de montage après le démarrage de la VM 201](https://github.com/user-attachments/assets/d81c6d98-ed97-4efb-8914-89e6f0072bcf)
+
+Dans Proxmox, `local-lvm:vm-201-disk-0` figure encore sous **Unused Disk 0**. La copie source de 40 Gio reste à libérer après vérification de son contenu et de sa sauvegarde. Le disque système `local-lvm:vm-201-disk-1` reste utilisé.
