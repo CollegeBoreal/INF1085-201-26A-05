@@ -77,3 +77,10 @@ La [configuration matérielle de la VM 201](../../3.VMs/300151835/README.md) per
 | `unused0` | Ancienne copie du disque de 40 Gio conservée sur `local-lvm`. |
 
 Le statut `running` confirme que la VM tourne. Pour vérifier le démarrage d’Ubuntu, ouvrir sa console et comparer `findmnt /` et `lsblk` afin de localiser la racine.
+
+
+## Contrôle des volumes dans Proxmox le 13 décembre 2026
+
+Dans **VM Disks**, le stockage `nvme-storage` de type LVM-Thin contient `vm-201-disk-0` au format raw, de 40 Gio. Sur `local-lvm`, deux volumes raw apparaissent pour la VM 201 : `vm-201-disk-0` de 40 Gio et `vm-201-disk-1` de 32 Gio.
+
+Le nom `vm-201-disk-0` existe donc sur les deux stockages. Dans **Hardware**, le préfixe `nvme-storage` identifie le disque actif `scsi0`. La copie de 40 Gio sur `local-lvm` figure sous **Unused Disk 0**. L’installateur Ubuntu propose le disque de 32 Gio `scsi1` pour le partitionnement guidé avec LVM.
