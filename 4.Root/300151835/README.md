@@ -18,9 +18,21 @@ La ligne de contrôle affiche le chemin `/`, le rôle `Administrator`, le type `
 
 <img width="446" height="112" alt="Création du compte B300151835 et vérification du rôle Administrator dans Proxmox" src="https://github.com/user-attachments/assets/100adf24-81be-4a28-a2b3-56211ad85f17" />
 
-## Tests de connexion à effectuer
+## Connexion Web réussie sur server198
 
-Le compte a été créé avec le mot de passe désactivé pour permettre sa définition en privé. Après cette étape, ouvrir `https://10.7.236.198:8006` et choisir **Linux PAM** avec le nom `B300151835`. Pour SSH, utiliser le compte Linux sans suffixe `@pam`.
+Après avoir défini mon mot de passe, je me suis connectée sur le port 8006 en choisissant **Linux PAM**. Le bandeau affiche `B300151835@pam` et le nœud `server198`.
+
+<img width="1150" height="70" alt="Session Web Proxmox de B300151835@pam sur server198" src="https://github.com/user-attachments/assets/790225a8-4099-4a23-8745-bdaee5250a45" />
+
+## Permissions effectives
+
+Le contrôle `pveum user permissions B300151835@pam --path /` confirme notamment les permissions `Sys.Audit`, `VM.Audit` et `Permissions.Modify`. Elles permettent de consulter la configuration de l’hôte et des VM et de gérer les autorisations.
+
+<img width="457" height="97" alt="État du compte Linux et extrait des permissions Proxmox vérifiées" src="https://github.com/user-attachments/assets/70aa41a0-ad7a-471e-864c-d1bb5911aed3" />
+
+## Connexion SSH à vérifier
+
+Pour SSH, utiliser le compte Linux sans suffixe `@pam`.
 
 ```bash
 ssh-keygen -t ed25519
