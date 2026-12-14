@@ -8,7 +8,9 @@ Sur `server198`, le résumé Proxmox affiche deux sockets équipés de processeu
 
 Ce relevé décrit la configuration en service. Les voyants et le test POST avec chaque processeur séparément restent à relever sur le serveur physique.
 
-<img width="1361" height="516" alt="image" src="https://github.com/user-attachments/assets/8a0f50f0-2433-4a3a-be9e-64a09db58499" />
+<img width="1361" height="516" alt="Résumé Proxmox de server198, processeurs et mémoire" src="https://github.com/user-attachments/assets/8a0f50f0-2433-4a3a-be9e-64a09db58499" />
+
+## Test comparatif à réaliser au laboratoire
 
 1. Relever les voyants et messages du HP ProLiant DL360 G6. Noter s’il passe le POST, le test automatique au démarrage.
 2. Avec le professeur, couper l’alimentation avant toute manipulation. Vérifier une configuration de référence qui démarre avec un processeur et un module mémoire dans le premier socket.
@@ -31,8 +33,6 @@ Ce relevé décrit la configuration en service. Les voyants et le test POST avec
 
 Un voyant CPU oriente le diagnostic vers le processeur ou son socket. Un code mémoire oriente d’abord le diagnostic vers le module DIMM, son emplacement ou le circuit mémoire.
 
-## Captures
+## Décision selon l’état du socket
 
-Après le laboratoire, ajouter les preuves dans `images/` et adapter le nom dans ce lien exemple.
-
-`![Résultat du laboratoire](images/verification.png)`
+Si les deux processeurs réussissent le test isolé, inspecter le socket 2 avec le professeur. Pour quelques broches légèrement pliées, faire évaluer la possibilité de les réaligner. Si des broches sont cassées ou si le support est fissuré, comparer le coût du remplacement spécialisé du socket LGA1366 à celui d’une carte système compatible. Sur le DL360 G6, le [cours](../README.md) privilégie généralement le remplacement de la carte.
