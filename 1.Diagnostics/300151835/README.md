@@ -2,11 +2,33 @@
 
 **INF1085 · 300151835**
 
+## Observations au laboratoire
+
+### Démarrage du serveur HP ProLiant
+
+Le BIOS P64 détecte deux Intel Xeon E5540 à 2,53 GHz, huit cœurs actifs et 16 Go de mémoire. Le code **1615** signale une alimentation débranchée ou défaillante dans la baie 1. Ce message justifie de vérifier l’alimentation avant de conclure à une panne du processeur.
+
+<img width="530" alt="Écran du POST avec les deux Xeon et le code 1615" src="https://github.com/user-attachments/assets/0b55aa4b-7358-4a7a-9f5f-35f9207a992c" />
+
+### Inspection du châssis
+
+La vue d’ensemble montre les emplacements DIMM de part et d’autre des dissipateurs et la rangée de ventilateurs. Le module photographié séparément porte la mention « 512 MB ». Cette indication concerne le module seul.
+
+| Châssis ouvert | Détail du module |
+| --- | --- |
+| <img width="360" alt="Carte mère et emplacements DIMM du serveur" src="https://github.com/user-attachments/assets/122ed96e-fe94-41f1-b929-0312da2d8049" /> | <img width="360" alt="Module marqué 512 MB" src="https://github.com/user-attachments/assets/9ec8f0db-9118-4729-9682-4d4cd2204fbf" /> |
+
+### Diagnostic mémoire du BIOS
+
+Sur cet écran, le BIOS affiche quatre modules de 16 384 Mo associés à PROC 1, soit **65 536 Mo configurés (64 Gio)**. Les emplacements de PROC 2 apparaissent vides. La capacité diffère des 16 Go affichés au démarrage sur la première photo. Le test est en cours et son résultat final reste à confirmer.
+
+<img width="800" alt="Test mémoire en cours avec quatre modules de 16 384 Mo" src="https://github.com/user-attachments/assets/9b656053-0519-42cd-96d0-4adef47cfb62" />
+
 ## Relevé du serveur en fonctionnement
 
 Sur `server198`, le résumé Proxmox affiche deux sockets équipés de processeurs Intel Xeon E5540 à 2,53 GHz, huit processeurs logiques visibles, 62,79 Gio de RAM et un démarrage en mode Legacy BIOS. Le serveur répond et héberge la VM 201.
 
-Ce relevé décrit la configuration en service. Les voyants et le test POST avec chaque processeur séparément restent à relever sur le serveur physique.
+Ce relevé décrit la configuration en service. Le test POST avec chaque processeur séparément reste à documenter.
 
 <img width="1361" height="516" alt="Résumé Proxmox de server198, processeurs et mémoire" src="https://github.com/user-attachments/assets/8a0f50f0-2433-4a3a-be9e-64a09db58499" />
 
@@ -18,7 +40,7 @@ Ce relevé décrit la configuration en service. Les voyants et le test POST avec
 
 | Observation | Résultat |
 | --- | --- |
-| Voyants ou code de diagnostic | À relever |
+| Code de diagnostic au démarrage | 1615 — alimentation de la baie 1 à vérifier |
 | POST de référence | À relever |
 | POST avec CPU2 | À relever |
 
