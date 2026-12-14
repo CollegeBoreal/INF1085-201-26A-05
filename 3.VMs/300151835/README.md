@@ -31,7 +31,7 @@ ip route
 lsblk
 ```
 
-**À relever** — nœud, VMID, distribution, CPU, RAM, disque et IP. Ajouter les captures de Proxmox et de la console Linux.
+La capture matérielle identifie le nœud, le VMID, les processeurs, la mémoire et les disques. Dans Ubuntu, `findmnt /` identifie le volume racine et `lsblk` permet de retrouver le disque qui le contient.
 
 ## Vérifier la VM attribuée
 
@@ -40,9 +40,11 @@ Le tableau du groupe 2 associe ce numéro étudiant à `ubuntu@10.7.236.173`. Ou
 ```bash
 ip -br address
 ip route
-systemctl status ssh --no-pager
+systemctl status ssh.socket ssh.service --no-pager
 ss -ltn 'sport = :22'
 ```
+
+Si `ssh.socket` est actif, le système peut démarrer `ssh.service` à la première connexion. Vérifier que le port 22 est en écoute avant de tester la connexion depuis le poste client.
 
 Si le serveur OpenSSH manque, l’installer et démarrer le service depuis la console Ubuntu.
 
@@ -61,7 +63,7 @@ Le [contrôle SSH du cours](../.scripts/Check.md) du 26 novembre signale une con
 La capture Proxmox figure dans la section Configuration vérifiée. Après l’installation, joindre une capture de la console Ubuntu et enregistrer les résultats dans `verification-vm-201.txt`. Depuis la VM, lancer les commandes suivantes.
 
 ```bash
-{ hostnamectl; ip -br address; ip route; lsblk; systemctl is-active ssh; } | tee verification-vm-201.txt
+{ hostnamectl; ip -br address; ip route; lsblk; findmnt /; systemctl is-active ssh.socket ssh.service; ss -ltn 'sport = :22'; } | tee verification-vm-201.txt
 ```
 
 Faire confirmer par le professeur que la connexion SSH avec sa clé publique fonctionne.
