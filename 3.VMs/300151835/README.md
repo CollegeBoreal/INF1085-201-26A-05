@@ -11,12 +11,12 @@
 | Processeurs et mémoire | 2 vCPU, 4 Gio |
 | Réseau virtuel | VirtIO sur `vmbr0` |
 | Disque `scsi0` | 40 Gio sur `nvme-storage` |
-| Disque `scsi1` | 32 Gio sur `local-lvm`, prévu pour Ubuntu |
+| Disque `scsi1` | 32 Gio sur `local-lvm`, disque de démarrage Ubuntu |
 | Média d’installation | Ubuntu Server 24.04.3 LTS |
 
 ![Configuration matérielle de Liza-VM dans Proxmox](https://github.com/user-attachments/assets/462d1aba-1057-4697-96aa-54f6b18333b5)
 
-La console de la VM s’ouvre sur l’installateur Ubuntu. L’adresse `10.7.236.173` est celle attribuée par le cours. La configuration dans Ubuntu et la connexion SSH restent à vérifier après l’installation.
+La console affiche Ubuntu 24.04.3 LTS après le redémarrage. L’adresse `10.7.236.173` est celle attribuée par le cours. La configuration dans Ubuntu et la connexion SSH restent à vérifier après l’installation.
 
 
 1. Ouvrir Proxmox sur le serveur du groupe. Si la VM attribuée existe, ouvrir sa console. Si elle doit être créée, choisir **Create VM**.
@@ -73,7 +73,7 @@ Faire confirmer par le professeur que la connexion SSH avec sa clé publique fon
 
 Sur `server198`, la VM `201 (Liza-VM)` fonctionne avec 4 Gio de mémoire et deux cœurs sur un socket. Le contrôleur SCSI affiché est `LSI 53C895A`. La carte VirtIO utilise le pont `vmbr0`. Le lecteur `ide2` contient `ubuntu-24.04.3-live-server-amd64.iso`.
 
-La console affiche **Guided storage configuration**. Le disque sélectionné est `QEMU_QEMU_HARDDISK_drive-scsi1` de 32 Gio avec LVM activé. Le [relevé des volumes](../../5.Storage/300151835/README.md) permet de vérifier cette cible avant de valider le partitionnement. Le démarrage depuis le disque et la connexion SSH restent à tester après installation.
+La console affiche **Guided storage configuration**. Le disque sélectionné est `QEMU_QEMU_HARDDISK_drive-scsi1` de 32 Gio avec LVM activé. Le [relevé des volumes](../../5.Storage/300151835/README.md) permet de vérifier cette cible avant de valider le partitionnement. Le démarrage sur disque est confirmé ci-dessous. La connexion SSH reste à tester.
 
 
 ## Contrôles pendant l’installation du 13 décembre 2026
@@ -101,3 +101,13 @@ Le journal montre la création du volume LVM, l’installation de GRUB et le lan
 Le terminal de l’installateur affiche le nom `ubuntu-300151835`, les paramètres réseau et les montages sous `/target`. Au moment de la capture, `df -h /target` indique 42 % d’espace utilisé.
 
 <img width="940" height="440" alt="clipboard" src="https://github.com/user-attachments/assets/4543e7a4-c231-47e0-9956-5495093b3905" />
+
+## Fin de l’installation et premier démarrage
+
+L’installateur affiche « Installation complete! » après les mises à jour de sécurité.
+
+<img width="1160" height="730" alt="Installation Ubuntu terminée dans la VM 201" src="https://github.com/user-attachments/assets/98c88919-b477-4531-b185-18fc70600acf" />
+
+Après éjection de l’ISO du lecteur `ide2`, la VM a démarré sur `scsi1`. La console `tty1` affiche le nom `ubuntu-300151835` et la version Ubuntu 24.04.3 LTS.
+
+<img width="335" height="30" alt="Premier démarrage sur disque de la VM 201" src="https://github.com/user-attachments/assets/6f66e063-171d-4bb8-844c-2fbfa79c3208" />
