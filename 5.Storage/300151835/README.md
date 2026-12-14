@@ -2,7 +2,7 @@
 
 **INF1085 · 300151835**
 
-## Résultat observé sur Proxmox
+## Migration initiale de scsi0
 
 Le 8 décembre 2026, sur `server198`, j’ai déplacé le disque virtuel `scsi0` de 40 Gio de **201 (Liza-VM)** via **Hardware → Disk Action → Move Storage**. La tâche **VM 201 - Move disk** affiche **OK**.
 
@@ -66,7 +66,7 @@ pvesm status
 
 Le stockage attendu est `nvme-storage` de type `lvmthin`. S’il manque, identifier le disque réservé au laboratoire et confirmer qu’il est libre avant d’appliquer la [procédure du cours](../README.md). Après la migration, comparer `qm config 201` avant et après, puis démarrer la VM et vérifier SSH. Si le disque source apparaît encore sous `unusedN`, confirmer le fonctionnement du nouveau disque et la disponibilité d’une sauvegarde avant de demander la suppression de la copie source pour libérer `local-lvm`.
 
-## Lecture de la configuration après migration
+## Configuration avant la copie du disque détaché
 
 La [configuration matérielle de la VM 201](../../3.VMs/300151835/README.md) permet de distinguer les trois entrées.
 
@@ -112,9 +112,9 @@ Dans la VM 201, `/dev/sdb` (32 Gio, `scsi1`) porte le système. La partition `/d
 
 ![Disques et points de montage après le démarrage de la VM 201](https://github.com/user-attachments/assets/d81c6d98-ed97-4efb-8914-89e6f0072bcf)
 
-Dans Proxmox, `local-lvm:vm-201-disk-0` figure encore sous **Unused Disk 0**. La copie source de 40 Gio reste à libérer après vérification de son contenu et de sa sauvegarde. Le disque système `local-lvm:vm-201-disk-1` reste utilisé.
+À cette étape, Proxmox indiquait `local-lvm:vm-201-disk-0` sous **Unused Disk 0**. Le disque système de 32 Gio portait la référence `local-lvm:vm-201-disk-1`.
 
-## Contrôle sur l’hôte après la migration
+## Mesures avant le transfert du disque détaché
 
 `qm config 201` indique `boot: order=ide2;scsi1`. Après le lecteur virtuel, le démarrage se fait sur `scsi1`. Les listes de volumes filtrées avec `--vmid 201` confirment les trois références.
 
@@ -129,3 +129,13 @@ Dans Proxmox, `local-lvm:vm-201-disk-0` figure encore sous **Unused Disk 0**. La
 Pour les deux volumes nommés `vm-201-disk-0`, `lvs` affiche un taux d’allocation de 100 % dans `nvme-vg` et de 0,73 % dans `pve`. Pour la copie source, cela représente environ 0,29 Gio de blocs alloués sur 40 Gio virtuels. Ces valeurs ne permettent pas de confirmer que les contenus sont identiques. La vue **Backup** de la VM sur `local` était vide lors du contrôle.
 
 <img width="455" height="59" alt="Allocation des deux volumes de 40 Gio dans leurs groupes respectifs" src="https://github.com/user-attachments/assets/f7e353c5-6814-45ae-89da-994d8add1801" />
+
+## Transfert du disque détaché vers le NVMe
+
+Dans **VM 201 → Hardware**, j’ai sélectionné `local-lvm:vm-201-disk-0`, puis **Disk Action → Move Storage**. J’ai choisi `nvme-storage` et laissé **Delete source** décoché pour vérifier la copie avant de libérer le volume d’origine. Le journal confirme le transfert de 40 Gio sur 40 Gio et indique **TASK OK**.
+
+<img width="485" height="106" alt="Fin du transfert à 100 % et conservation de la source sous unused1" src="https://github.com/user-attachments/assets/12d911b1-e7bc-44ab-ade0-509fb64e70ae" />
+
+Proxmox a attribué `unused0` à la copie `nvme-storage:vm-201-disk-1` et `unused1` à la source `local-lvm:vm-201-disk-0`. J’ai vérifié les références complètes pour distinguer ces volumes de `scsi0` et `scsi1`.
+
+<img width="549" height="133" alt="Disques actifs et volumes détachés de la VM 201 après copie" src="https://github.com/user-attachments/assets/9c957ae5-5d1a-4183-a5e9-42cff7dd5779" />
