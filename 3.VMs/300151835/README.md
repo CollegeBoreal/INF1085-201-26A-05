@@ -130,3 +130,9 @@ Après trois sondes ARP sans réponse, j’ai configuré `ens18` avec Netplan et
 - L’empreinte de la clé inscrite dans `~/.ssh/authorized_keys` correspond à celle de la clé publique du [cours](../README.md). La connexion depuis le poste du professeur reste à confirmer avec `ssh ubuntu@10.7.236.173`.
 
 <img width="1150" height="227" alt="Adresse statique, route, service SSH et empreinte de la clé du cours" src="https://github.com/user-attachments/assets/7cc2bb99-e848-4dfa-a386-8e51d18532d0" />
+
+## Test SSH depuis le nœud Proxmox
+
+Depuis `server198`, la lecture de la première ligne renvoyée par `10.7.236.173` sur le port TCP 22 a donné `SSH-2.0-OpenSSH_9.6p1 Ubuntu-3ubuntu13.20`. La VM répond donc à une requête SSH venant de l’hôte. Ce test s’arrête avant l’authentification du compte `ubuntu`.
+
+<img width="412" height="36" alt="Réponse OpenSSH de la VM 201 observée depuis server198" src="https://github.com/user-attachments/assets/df243de2-cdf9-4a44-83f1-81fea1560717" />
