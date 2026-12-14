@@ -16,7 +16,7 @@
 
 ![Configuration matérielle de Liza-VM dans Proxmox](https://github.com/user-attachments/assets/462d1aba-1057-4697-96aa-54f6b18333b5)
 
-La console affiche Ubuntu 24.04.3 LTS après le redémarrage. L’adresse `10.7.236.173` est celle attribuée par le cours. La configuration dans Ubuntu et la connexion SSH restent à vérifier après l’installation.
+La console affiche Ubuntu 24.04.3 LTS après le redémarrage. L’adresse `10.7.236.173` est celle attribuée par le cours. La VM a reçu `10.7.237.39/23` par DHCP. Le service SSH est inactif.
 
 
 1. Ouvrir Proxmox sur le serveur du groupe. Si la VM attribuée existe, ouvrir sa console. Si elle doit être créée, choisir **Create VM**.
@@ -58,9 +58,9 @@ Depuis un poste qui a accès au réseau du collège, tester `ssh ubuntu@10.7.236
 
 Le [contrôle SSH du cours](../.scripts/Check.md) du 26 novembre signale une connexion impossible pour cette VM. Le port 22 est également resté inaccessible lors d’un test depuis l’environnement de travail à distance.
 
-## Preuves à joindre
+## Procédure de vérification
 
-La capture Proxmox figure dans la section Configuration vérifiée. Après l’installation, joindre une capture de la console Ubuntu et enregistrer les résultats dans `verification-vm-201.txt`. Depuis la VM, lancer les commandes suivantes.
+La capture Proxmox figure dans la section Configuration vérifiée. La capture de la console figure en fin de rapport. Pour reproduire les contrôles, lancer les commandes suivantes dans la VM.
 
 ```bash
 { hostnamectl; ip -br address; ip route; lsblk; findmnt /; systemctl is-active ssh.socket ssh.service; ss -ltn 'sport = :22'; } | tee verification-vm-201.txt
@@ -111,3 +111,11 @@ L’installateur affiche « Installation complete! » après les mises à jour d
 Après éjection de l’ISO du lecteur `ide2`, la VM a démarré sur `scsi1`. La console `tty1` affiche le nom `ubuntu-300151835` et la version Ubuntu 24.04.3 LTS.
 
 <img width="335" height="30" alt="Premier démarrage sur disque de la VM 201" src="https://github.com/user-attachments/assets/6f66e063-171d-4bb8-844c-2fbfa79c3208" />
+
+## Contrôles après redémarrage
+
+Le nom `ubuntu-300151835` apparaît dans la console. `ens18` est active sur `10.7.237.39/23` avec la passerelle `10.7.237.1`. Cette adresse DHCP diffère de celle du cours. Le service `ssh` est inactif. Les vérifications ont été effectuées dans noVNC.
+
+`lsblk` confirme que `/boot` se trouve sur `sdb2` et que le volume logique de 15 Gio sur `sdb3` héberge `/`. `df -h /` indique 41 % d’occupation. Le disque `sda` de 40 Gio apparaît sans point de montage.
+
+<img width="760" height="410" alt="Réseau, volumes et état SSH après démarrage" src="https://github.com/user-attachments/assets/d81c6d98-ed97-4efb-8914-89e6f0072bcf" />
