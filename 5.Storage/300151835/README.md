@@ -113,3 +113,19 @@ Dans la VM 201, `/dev/sdb` (32 Gio, `scsi1`) porte le système. La partition `/d
 ![Disques et points de montage après le démarrage de la VM 201](https://github.com/user-attachments/assets/d81c6d98-ed97-4efb-8914-89e6f0072bcf)
 
 Dans Proxmox, `local-lvm:vm-201-disk-0` figure encore sous **Unused Disk 0**. La copie source de 40 Gio reste à libérer après vérification de son contenu et de sa sauvegarde. Le disque système `local-lvm:vm-201-disk-1` reste utilisé.
+
+## Contrôle sur l’hôte après la migration
+
+`qm config 201` indique `boot: order=ide2;scsi1`. Après le lecteur virtuel, le démarrage se fait sur `scsi1`. Les listes de volumes filtrées avec `--vmid 201` confirment les trois références.
+
+| Entrée | Stockage et volume | Capacité |
+| --- | --- | ---: |
+| `scsi0` | `nvme-storage:vm-201-disk-0` | 40 Gio |
+| `scsi1` | `local-lvm:vm-201-disk-1` | 32 Gio |
+| `unused0` | `local-lvm:vm-201-disk-0` | 40 Gio |
+
+<img width="461" height="176" alt="Configuration de la VM 201 et volumes des deux stockages" src="https://github.com/user-attachments/assets/353a98b1-dbce-4994-b432-9cb27f197db8" />
+
+Pour les deux volumes nommés `vm-201-disk-0`, `lvs` affiche un taux d’allocation de 100 % dans `nvme-vg` et de 0,73 % dans `pve`. Pour la copie source, cela représente environ 0,29 Gio de blocs alloués sur 40 Gio virtuels. Ces valeurs ne permettent pas de confirmer que les contenus sont identiques. La vue **Backup** de la VM sur `local` était vide lors du contrôle.
+
+<img width="455" height="59" alt="Allocation des deux volumes de 40 Gio dans leurs groupes respectifs" src="https://github.com/user-attachments/assets/f7e353c5-6814-45ae-89da-994d8add1801" />
