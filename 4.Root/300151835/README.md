@@ -30,9 +30,21 @@ Le contrôle `pveum user permissions B300151835@pam --path /` confirme notamment
 
 <img width="457" height="97" alt="État du compte Linux et extrait des permissions Proxmox vérifiées" src="https://github.com/user-attachments/assets/70aa41a0-ad7a-471e-864c-d1bb5911aed3" />
 
-## Connexion SSH à vérifier
+## Connexion SSH réussie depuis la VM 201
 
-Pour SSH, utiliser le compte Linux sans suffixe `@pam`.
+Depuis `ubuntu-300151835`, j’ai comparé l’empreinte ED25519 présentée par SSH avec celle affichée sur la console de `server198`. Elles correspondent. La commande suivante utilise le nom du compte Linux sans le suffixe `@pam`.
+
+```bash
+ssh -l B300151835 -o NumberOfPasswordPrompts=1 10.7.236.198 "whoami; hostname"
+```
+
+Après authentification par mot de passe, `whoami` a renvoyé `B300151835` et `hostname` a renvoyé `server198`. La session s’est terminée après ces deux commandes.
+
+<img width="913" height="165" alt="Test SSH de la VM 201 vers server198 avec le compte B300151835" src="https://github.com/user-attachments/assets/5b0f3def-6b22-40dd-ab39-b68032a38bc9" />
+
+### Connexion par clé personnelle à vérifier
+
+Sur un poste personnel, créer une paire de clés si nécessaire, installer la clé publique et tester la connexion.
 
 ```bash
 ssh-keygen -t ed25519
@@ -40,7 +52,7 @@ ssh-copy-id B300151835@10.7.236.198
 ssh B300151835@10.7.236.198
 ```
 
-Une fois connecté, vérifier le compte avec `whoami` et le nœud avec `hostname`. Les résultats attendus sont `B300151835` et `server198`.
+Le test par clé doit permettre de se connecter sans saisir le mot de passe du compte Linux.
 
 ## Traçabilité et accès de secours
 
