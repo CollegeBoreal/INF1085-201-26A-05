@@ -6,7 +6,7 @@
 
 Le 8 décembre 2026, l’interface Web du nœud `server198` s’est ouverte à `https://10.7.236.198:8006/`. Elle affichait **Proxmox Virtual Environment 9.2.2**. La VM `201 (Liza-VM)` était visible et sa console s’ouvrait. Le [devoir 3.VMs](../../3.VMs/300151835/README.md) contient la capture de sa configuration dans Proxmox. La procédure suivante décrit les étapes d’installation et les commandes à exécuter sur l’hôte.
 
-<img width="1272" height="117" alt="image" src="https://github.com/user-attachments/assets/97e9191b-e023-4d0f-9941-1808bb730745" />
+<img width="1272" height="117" alt="Interface Web Proxmox du serveur du laboratoire" src="https://github.com/user-attachments/assets/97e9191b-e023-4d0f-9941-1808bb730745" />
 
 
 1. Confirmer le disque d’installation sur le serveur du groupe 2. Le réseau du labo est `10.7.236.0/23`, la passerelle `10.7.237.1` et le DNS `8.8.8.8`.
@@ -34,7 +34,11 @@ lsmod
 4. `nolapic` désactive le contrôleur APIC local. Selon la plateforme, cela peut empêcher l’activation de certains processeurs logiques.
 5. `cat /proc/cmdline` affiche les paramètres réellement transmis au noyau.
 
-**À relever** — version, IP, sockets, processeurs logiques, RAM, disques et paramètres de démarrage.
+## Configuration observée sur server198
+
+Le [résumé du serveur](../../1.Diagnostics/300151835/README.md) indique deux sockets Intel Xeon E5540 à 2,53 GHz, huit processeurs logiques, 62,79 Gio de RAM et un démarrage en mode Legacy BIOS.
+
+La [migration du disque de la VM 201](../../5.Storage/300151835/README.md) confirme que le stockage `nvme-storage` a reçu le disque virtuel `scsi0` de 40 Gio. La commande `lsblk` sur l’hôte reste nécessaire pour identifier les disques physiques.
 
 ## Paramètres du groupe 2
 
@@ -53,8 +57,6 @@ cat /sys/devices/system/cpu/online
 lscpu
 ```
 
-## Captures
+## Vérifications restantes sur le nœud
 
-Après le laboratoire, ajouter les preuves dans `images/` et adapter le nom dans ce lien exemple.
-
-`![Résultat du laboratoire](images/verification.png)`
+Relever les disques physiques avec `lsblk`, puis comparer les options de `/proc/cmdline` aux paramètres de dépannage. Confirmer avec `lscpu` le nombre de processeurs logiques actifs au démarrage.
